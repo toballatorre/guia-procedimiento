@@ -190,6 +190,10 @@
   font-weight: var(--font-weight-bold);
 }
 
+.step-row__text {
+  color: var(--color-on-surface-variant);
+}
+
 .step-row__time {
   margin: 0;
   font-variant-numeric: tabular-nums;

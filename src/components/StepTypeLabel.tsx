@@ -1,9 +1,14 @@
 import type { StepType } from '../domain';
 import { Icon, type IconName } from './Icon';
 
+/**
+ * "No hacer" is shown as "Hora límite": next to titles such as "Última comida" or
+ * "Suspender el medicamento indicado", "No hacer" read as "do not have your last meal".
+ * The step's own text then says what to stop ("Después de esta hora no comas…").
+ */
 const typeLabels: Record<StepType, { word: string; icon: IconName }> = {
   hacer: { word: 'Hacer', icon: 'hacer' },
-  'no hacer': { word: 'No hacer', icon: 'no-hacer' },
+  'no hacer': { word: 'Hora límite', icon: 'no-hacer' },
   llevar: { word: 'Llevar', icon: 'llevar' },
 };
 
@@ -12,7 +17,7 @@ interface StepTypeLabelProps {
   critical: boolean;
 }
 
-/** "Hacer" / "No hacer" / "Llevar", plus "Importante" for critical steps. Icon + word, never a button. */
+/** "Hacer" / "Hora límite" / "Llevar", plus "Importante" for critical steps. Icon + word, never a button. */
 export function StepTypeLabel({ type, critical }: StepTypeLabelProps) {
   const { word, icon } = typeLabels[type];
   return (

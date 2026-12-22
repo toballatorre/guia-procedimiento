@@ -52,7 +52,7 @@ describe('routes', () => {
   it('accepts a lowercase code with spaces and shows the canonical code', () => {
     renderAt('/plan/%20cir-4821%20/todo');
     expect(screen.getByRole('heading', { level: 1, name: 'Tu plan completo' })).toBeInTheDocument();
-    expect(screen.getByText('Cirugía CIR-4821')).toBeInTheDocument();
+    expect(screen.getByText(/Código CIR-4821/)).toBeInTheDocument();
   });
 
   it('shows the generic 404 for an unknown sub-page of a valid plan', () => {

@@ -37,6 +37,11 @@ describe('ConfirmStepDialog', () => {
     expect(confirm).toHaveTextContent('Confirmar (10)');
   });
 
+  it('puts "Deshacer" above and "Confirmar" below (visual and Tab order)', () => {
+    renderDialog();
+    expect(screen.getAllByRole('button').map((button) => button.textContent)).toEqual(['Deshacer', 'Confirmar (10)']);
+  });
+
   it('counts down and confirms by itself at 0', () => {
     const { onConfirm } = renderDialog();
     act(() => vi.advanceTimersByTime(3000));

@@ -26,7 +26,24 @@ Cada archivo empieza con un comentario **What / Why / Covers** que dice qué pru
 
 ## De interfaz (`tests/e2e/`, Playwright + axe)
 
-Llegan en la fase 5: CA3 a CA7 en un navegador real.
+Corren contra el build de producción (`vite preview`) en dos proyectos: **escritorio** (Chromium) y **celular-360** (360 px de ancho, táctil). Son la evidencia de lo que jsdom no puede medir: el ancho real, el foco visible y la revisión automática de accesibilidad.
+
+```bash
+npx playwright install chromium   # solo la primera vez
+npm run test:e2e
+```
+
+Si tu máquina ya tiene Chromium, puedes usarlo con `PW_CHROMIUM_PATH=/ruta/a/chromium npm run test:e2e`.
+
+| Archivo | Casos | Qué cubre | Por qué existe |
+| --- | --- | --- | --- |
+| `ca3-date-change.spec.ts` | 4 (2 × 2 proyectos) | R3, CA3, HU5 | Aplicar el cambio desde la barra de demo y leer «Antes» y «Ahora» en la última comida y la llegada; el aviso sigue al recargar y se puede quitar. Es el camino exacto que sigue quien evalúa. |
+| `ca4-reflow.spec.ts` | 20 (10 × 2) | R5, CA4 | Las 5 rutas, con y sin cambio, a 360 px con el texto al 200 %: sin desplazamiento horizontal y sin texto cortado. |
+| `ca5-keyboard.spec.ts` | 4 (solo escritorio) | R6, CA5, HU3 | «Saltar al contenido» con el primer Tab, llegar a una casilla y marcarla con Espacio, foco visible, el diálogo con Enter y Escape, y el código enviado con Enter. |
+| `ca6-axe.spec.ts` | 24 (12 × 2) | R5, R6, CA6 | axe (WCAG 2.2 A y AA) en las 5 rutas con y sin cambio, la barra de demo abierta y el diálogo: cero errores críticos o serios. |
+| `ca7-nurse.spec.ts` | 4 (2 × 2) | R7, CA7, HU6 | `/enfermeria?ahora=2027-01-11T09:00` muestra PAC-067, PAC-070 y PAC-063 en ese orden, también como tarjetas en el celular; al mover la hora, la lista queda vacía. |
+
+En total son 56 casos (más 4 omitidos a propósito: el teclado no se prueba en el celular). En GitHub Actions corren en un trabajo aparte (`e2e`), y si fallan, el reporte queda como artefacto del run.
 
 ## Al agregar pruebas
 

@@ -21,14 +21,14 @@ export function Layout() {
         Saltar al contenido
       </a>
       {/*
-        Decision D17: the top bar only exists inside a surgery, with one link, «Cambiar código».
-        A title link to the code screen did the same thing, and on the code screen itself it
-        pointed to the page you are on. The code is already in the page header.
+        Decision D17: one link back to the code screen, only where it is not the current page.
+        Inside a surgery it is «Cambiar código»; on the nurse list, «Ingresar un código».
+        A title link did the same thing, and on the code screen it pointed to itself.
       */}
-      {patient && (
+      {(patient || isWide) && (
         <header className="app-bar">
           <Link to="/" className="app-bar__change">
-            Cambiar código
+            {patient ? 'Cambiar código' : 'Ingresar un código'}
           </Link>
         </header>
       )}

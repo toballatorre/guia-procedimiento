@@ -1,5 +1,6 @@
 /**
- * What: the top bar exists only inside a surgery, with «Cambiar código» as its only link, and the «Abiertos en este celular» list on the
+ * What: the top bar exists only inside a surgery («Cambiar código») and on the nurse list
+ *       («Ingresar un código»), with that as its only link, and the «Abiertos en este celular» list on the
  *       code screen: it remembers opened codes, newest first, without repeats, up to 5, saved on the
  *       device, and «Quitar» removes one.
  * Why: the title link alone did not say it was the way to enter another code, and a companion who
@@ -55,7 +56,16 @@ describe('change code and recent codes', () => {
     expect(screen.getByRole('heading', { level: 1, name: 'Escribe el código de tu cirugía' })).toBeInTheDocument();
   });
 
-  it.each(['/', '/enfermeria', '/plan/XYZ-0000', '/no-existe'])('%s has no top bar', (path) => {
+  it('the nurse list has only «Ingresar un código», and it goes to the code screen', () => {
+    renderAt('/enfermeria');
+    const links = within(screen.getByRole('banner')).getAllByRole('link');
+    expect(links.map((link) => link.textContent)).toEqual(['Ingresar un código']);
+
+    fireEvent.click(links[0]);
+    expect(screen.getByRole('heading', { level: 1, name: 'Escribe el código de tu cirugía' })).toBeInTheDocument();
+  });
+
+  it.each(['/', '/plan/XYZ-0000', '/no-existe'])('%s has no top bar', (path) => {
     renderAt(path);
     expect(screen.queryByRole('banner')).not.toBeInTheDocument();
     expect(screen.queryByRole('link', { name: 'Prepara tu procedimiento' })).not.toBeInTheDocument();

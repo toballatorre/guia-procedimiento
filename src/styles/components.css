@@ -294,6 +294,8 @@
 }
 
 .field__input {
+  width: 100%;
+  min-width: 0;
   min-height: 3.5rem;
   padding: var(--space-3) var(--space-4);
   border: 0.0625rem solid var(--color-outline);
@@ -466,6 +468,52 @@
     content: attr(data-label) ': ';
     font-weight: var(--font-weight-bold);
   }
+}
+
+/* ---------- Pages (phase 4) ---------- */
+.surgery-line {
+  font-size: var(--font-size-title);
+}
+
+.card--all-done h2 {
+  font-size: inherit;
+}
+
+.live-message {
+  font-weight: var(--font-weight-bold);
+}
+
+.companion-address {
+  font-style: normal;
+  line-height: 1.6;
+}
+
+.companion-list {
+  display: grid;
+  gap: var(--space-3);
+  padding-inline-start: var(--space-5);
+}
+
+.share-url {
+  overflow-wrap: anywhere;
+  font-weight: var(--font-weight-bold);
+}
+
+.help-table th:first-child,
+.help-table td:first-child {
+  white-space: nowrap;
+}
+
+.help-table__steps {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.help-table__steps li {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
 }
 
 /* ---------- Forced colors (Windows high contrast) ---------- */

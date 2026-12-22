@@ -1,0 +1,99 @@
+/*
+ * Design tokens, inspired by Material Design 3 (color roles, type scale, shape, 4-point spacing),
+ * adapted for older adults: larger base text, 48 px touch targets and AA contrast on every pair.
+ *
+ * Every size is in rem so browser zoom and "text size 200 %" scale the whole UI together (R5, CA4).
+ * Contrast ratios are checked by tests/unit/contrast.test.ts; keep the list there in sync.
+ */
+:root {
+  /* ---------- Color roles ---------- */
+  /* Brand */
+  --color-primary: #0b57d0;               /* 6.39:1 on surface */
+  --color-on-primary: #ffffff;
+  --color-primary-container: #d3e3fd;
+  --color-on-primary-container: #041e49;   /* 12.57:1 on primary-container */
+
+  /* Surfaces */
+  --color-background: #f8fafd;
+  --color-surface: #ffffff;
+  --color-surface-container: #e9eef6;
+  --color-on-surface: #1f1f1f;             /* 15.76:1 on background */
+  --color-on-surface-variant: #444746;     /* 8.98:1 on background: secondary text */
+
+  /* Lines. `outline` is for component boundaries (≥ 3:1, WCAG 1.4.11);
+     `outline-variant` is decorative only and never the only boundary of a control. */
+  --color-outline: #747775;                /* 4.33:1 on background */
+  --color-outline-variant: #c4c7c5;
+
+  /* Status: always paired with an icon and a word, never color alone (R6). */
+  --color-success: #146c2e;                /* "Hecho" */
+  --color-success-container: #c4eed0;
+  --color-on-success-container: #0a3818;
+  --color-warning: #8c4a00;                /* "Atrasado", "Cambió" */
+  --color-warning-container: #ffe0c2;
+  --color-on-warning-container: #5c2f00;
+  --color-error: #b3261e;                  /* "Importante", form errors */
+  --color-error-container: #f9dedc;
+  --color-on-error-container: #601410;
+
+  /* Focus: 3 px ring, ≥ 3:1 against any surface it can sit on. */
+  --focus-ring-color: var(--color-primary);
+  --focus-ring-width: 0.1875rem;           /* 3 px */
+  --focus-ring-offset: 0.125rem;           /* 2 px */
+
+  /* ---------- Typography ---------- */
+  /* System font stack: no web font to download, works offline, renders fast on old phones.
+     Roboto is used where installed (Android), matching Material. */
+  --font-family: Roboto, system-ui, -apple-system, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+  --font-family-numeric: var(--font-family);
+
+  /* Type scale. Base is 18 px instead of Material's 16 px for older readers. */
+  --font-size-label: 1rem;                 /* 16 px: smallest text in the app */
+  --font-size-body: 1.125rem;              /* 18 px */
+  --font-size-title: 1.375rem;             /* 22 px */
+  --font-size-headline: 1.75rem;           /* 28 px */
+  --font-size-display: 2.5rem;             /* 40 px: time of the next step */
+
+  --line-height-tight: 1.25;
+  --line-height-body: 1.5;
+
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-bold: 700;
+
+  /* ---------- Shape (Material 3 corner scale) ---------- */
+  --radius-small: 0.5rem;                  /* 8 px: text fields, small containers */
+  --radius-medium: 0.75rem;                /* 12 px: cards */
+  --radius-large: 1rem;                    /* 16 px: banners, sheets */
+  --radius-full: 999rem;                   /* buttons */
+
+  /* ---------- Spacing (4 px grid) ---------- */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 2.5rem;
+  --space-8: 3rem;
+
+  /* ---------- Sizing ---------- */
+  --touch-target: 3rem;                    /* 48 px minimum (Material and WCAG 2.5.8) */
+  --checkbox-size: 1.5rem;
+  --icon-size: 1.5rem;
+  --content-max-width: 40rem;              /* readable line length on desktop */
+  --content-max-width-wide: 64rem;         /* nurse panel */
+
+  /* ---------- Elevation (tonal first, one soft shadow) ---------- */
+  --elevation-1: 0 0.0625rem 0.125rem rgb(0 0 0 / 0.15), 0 0.0625rem 0.1875rem 0.0625rem rgb(0 0 0 / 0.08);
+
+  /* ---------- Motion ---------- */
+  --motion-duration: 150ms;
+  --motion-easing: cubic-bezier(0.2, 0, 0, 1);  /* Material "standard" */
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --motion-duration: 0ms;
+  }
+}

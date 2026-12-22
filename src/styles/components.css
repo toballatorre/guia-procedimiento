@@ -1,0 +1,408 @@
+/*
+ * Components, Material 3 style: filled and outlined buttons, cards, outlined text field,
+ * linear progress, banners. Every state pairs color with an icon and a word (R6).
+ */
+
+/* ---------- Buttons ---------- */
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-height: var(--touch-target);
+  padding: var(--space-2) var(--space-5);
+  border: 0.0625rem solid transparent;
+  border-radius: var(--radius-full);
+  font: inherit;
+  font-weight: var(--font-weight-medium);
+  line-height: var(--line-height-tight);
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color var(--motion-duration) var(--motion-easing);
+}
+
+.button--filled {
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+}
+
+.button--filled:hover {
+  background: color-mix(in srgb, var(--color-primary) 88%, black);
+}
+
+.button--outlined {
+  background: transparent;
+  color: var(--color-primary);
+  border-color: var(--color-outline);
+}
+
+.button--outlined:hover,
+.button--text:hover {
+  background: color-mix(in srgb, var(--color-primary) 8%, transparent);
+}
+
+.button--text {
+  background: transparent;
+  color: var(--color-primary);
+  padding-inline: var(--space-3);
+}
+
+/* Main action on the home screen: full width on phones. */
+.button--block {
+  width: 100%;
+}
+
+.button:disabled {
+  cursor: not-allowed;
+  background: color-mix(in srgb, var(--color-on-surface) 12%, transparent);
+  color: var(--color-on-surface-variant);
+}
+
+.button__icon {
+  width: var(--icon-size);
+  height: var(--icon-size);
+}
+
+/* ---------- Card ---------- */
+.card {
+  padding: var(--space-5);
+  background: var(--color-surface);
+  border: 0.0625rem solid var(--color-outline-variant);
+  border-radius: var(--radius-medium);
+  box-shadow: var(--elevation-1);
+}
+
+/* The next step: the one big thing on the home screen. */
+.card--next-step {
+  border: 0.125rem solid var(--color-primary);
+}
+
+.next-step__time {
+  display: block;
+  margin-block: var(--space-2) var(--space-4);
+  font-size: var(--font-size-display);
+  font-weight: var(--font-weight-bold);
+  line-height: var(--line-height-tight);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- Step type label: icon + word, no border, no pill (wireframe decision 9) ---------- */
+.step-type {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  font-size: var(--font-size-label);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-on-surface-variant);
+}
+
+.step-type--important {
+  color: var(--color-error);
+}
+
+.step-type__icon {
+  width: 1.25rem;
+  height: 1.25rem;
+}
+
+/* ---------- Status (icon + word) ---------- */
+.status {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  font-size: var(--font-size-label);
+  font-weight: var(--font-weight-bold);
+}
+
+.status--done {
+  color: var(--color-success);
+}
+
+.status--late,
+.status--changed {
+  color: var(--color-warning);
+}
+
+/* ---------- Step list (full plan) ---------- */
+.day-group + .day-group {
+  margin-block-start: var(--space-6);
+}
+
+.step-list {
+  list-style: none;
+}
+
+.step-list > li + li {
+  margin-block-start: var(--space-3);
+}
+
+.step-row {
+  display: grid;
+  grid-template-columns: var(--touch-target) 1fr;
+  gap: var(--space-2) var(--space-3);
+  align-items: start;
+}
+
+/* The whole row is the label, so the touch target is large. */
+.step-row__check {
+  display: grid;
+  place-items: center;
+  width: var(--touch-target);
+  height: var(--touch-target);
+}
+
+.step-row__check input {
+  width: var(--checkbox-size);
+  height: var(--checkbox-size);
+  margin: 0;
+  accent-color: var(--color-primary);
+  cursor: pointer;
+}
+
+.step-row--done .step-row__title {
+  /* Strike-through only reinforces the "Hecho" word next to it. */
+  text-decoration: line-through;
+  text-decoration-thickness: 0.0625rem;
+}
+
+.step-row__title {
+  margin: 0;
+  font-size: var(--font-size-body);
+  font-weight: var(--font-weight-bold);
+}
+
+.step-row__time {
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- Linear progress, thicker than Material's 4 px for visibility ---------- */
+.progress {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.progress__bar {
+  width: 100%;
+  height: 0.75rem;
+  border: 0;
+  border-radius: var(--radius-full);
+  background: var(--color-surface-container);
+  overflow: hidden;
+  appearance: none;
+}
+
+.progress__bar::-webkit-progress-bar {
+  background: var(--color-surface-container);
+  border-radius: var(--radius-full);
+}
+
+.progress__bar::-webkit-progress-value {
+  background: var(--color-primary);
+  border-radius: var(--radius-full);
+}
+
+.progress__bar::-moz-progress-bar {
+  background: var(--color-primary);
+  border-radius: var(--radius-full);
+}
+
+/* ---------- Banners ---------- */
+.banner {
+  display: grid;
+  grid-template-columns: var(--icon-size) 1fr;
+  gap: var(--space-3);
+  padding: var(--space-4) var(--space-5);
+  border-radius: var(--radius-large);
+  border: 0.0625rem solid currentColor;
+}
+
+.banner--warning {
+  background: var(--color-warning-container);
+  color: var(--color-on-warning-container);
+}
+
+.banner--info {
+  background: var(--color-primary-container);
+  color: var(--color-on-primary-container);
+}
+
+.banner__title {
+  margin: 0 0 var(--space-1);
+  font-size: var(--font-size-body);
+}
+
+/* ---------- Before / after (R3): the words carry the meaning, the strike-through only reinforces ---------- */
+.before-after {
+  display: grid;
+  gap: var(--space-1);
+  margin: var(--space-2) 0 0;
+}
+
+.before-after__row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--space-2);
+}
+
+.before-after dt {
+  font-weight: var(--font-weight-bold);
+  min-width: 4.5rem;
+}
+
+.before-after dd {
+  margin: 0;
+}
+
+.before-after__old {
+  text-decoration: line-through;
+  color: var(--color-on-surface-variant);
+}
+
+/* ---------- Outlined text field (Material's filled field has low-contrast boundaries) ---------- */
+.field {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.field__label {
+  font-weight: var(--font-weight-bold);
+}
+
+.field__hint {
+  color: var(--color-on-surface-variant);
+  font-size: var(--font-size-label);
+}
+
+.field__input {
+  min-height: 3.5rem;
+  padding: var(--space-3) var(--space-4);
+  border: 0.0625rem solid var(--color-outline);
+  border-radius: var(--radius-small);
+  background: var(--color-surface);
+  color: var(--color-on-surface);
+  font: inherit;
+  font-size: var(--font-size-title);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.field__input:focus-visible {
+  outline-offset: 0;
+  border-color: var(--color-primary);
+}
+
+.field__input[aria-invalid='true'] {
+  border: 0.125rem solid var(--color-error);
+}
+
+.field__error {
+  display: flex;
+  gap: var(--space-2);
+  align-items: start;
+  color: var(--color-error);
+  font-weight: var(--font-weight-bold);
+}
+
+/* ---------- Top app bar ---------- */
+.app-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-4);
+  background: var(--color-surface);
+  border-block-end: 0.0625rem solid var(--color-outline-variant);
+}
+
+.app-bar__title {
+  margin: 0;
+  font-size: var(--font-size-body);
+  font-weight: var(--font-weight-bold);
+}
+
+/* ---------- Demo bar: dotted, clearly not part of the product (decision 8, T12) ---------- */
+.demo-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-4);
+  padding: var(--space-3) var(--space-4);
+  background: var(--color-surface-container);
+  border: 0.125rem dashed var(--color-outline);
+  font-size: var(--font-size-label);
+}
+
+.demo-bar__time {
+  font-weight: var(--font-weight-bold);
+}
+
+/* ---------- Nurse panel: table on wide screens, cards on phones (wireframe decision 7) ---------- */
+.help-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--color-surface);
+}
+
+.help-table th,
+.help-table td {
+  padding: var(--space-3) var(--space-4);
+  text-align: start;
+  vertical-align: top;
+  border-block-end: 0.0625rem solid var(--color-outline-variant);
+}
+
+.help-table th {
+  font-size: var(--font-size-label);
+  color: var(--color-on-surface-variant);
+}
+
+@media (max-width: 40rem) {
+  .help-table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+  }
+
+  .help-table,
+  .help-table tbody,
+  .help-table tr,
+  .help-table td {
+    display: block;
+  }
+
+  .help-table tr {
+    margin-block-end: var(--space-3);
+    padding: var(--space-4);
+    border: 0.0625rem solid var(--color-outline-variant);
+    border-radius: var(--radius-medium);
+    box-shadow: var(--elevation-1);
+  }
+
+  .help-table td {
+    padding: var(--space-1) 0;
+    border: 0;
+  }
+
+  /* Each cell shows its column name, since the header is hidden visually.
+     display: block drops table semantics in some browsers: the markup keeps explicit
+     role="table" / "row" / "cell" attributes to preserve them for screen readers. */
+  .help-table td::before {
+    content: attr(data-label) ': ';
+    font-weight: var(--font-weight-bold);
+  }
+}
+
+/* ---------- Forced colors (Windows high contrast) ---------- */
+@media (forced-colors: active) {
+  .button,
+  .card,
+  .banner,
+  .progress__bar {
+    border: 0.0625rem solid CanvasText;
+  }
+}

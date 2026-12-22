@@ -1,7 +1,10 @@
 // @vitest-environment node
 /**
- * WCAG 2.1 AA contrast for every color pair the UI uses (R6, CA6).
- * Reads the real values from tokens.css, so a token change that breaks contrast fails here.
+ * What: WCAG 2.1 AA contrast for every color pair the UI uses (4.5:1 text, 3:1 borders and focus).
+ * Why: reads the real values from tokens.css, so changing a color that breaks contrast fails here
+ *      instead of being discovered by axe (or a person with low vision) later. One test function runs
+ *      once per pair (21 pairs) plus one check that the tokens were read: that is why it counts 22 cases.
+ * Covers: R6 · CA6 · decision T19
  */
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';

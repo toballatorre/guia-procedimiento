@@ -1,3 +1,9 @@
+/**
+ * What: the Spanish sentences the patient reads for dates and times.
+ * Why: the brief asks for times in words ("Desde las 00:30 del martes 12 de enero"). Small details
+ *      break easily when editing: "la 01:00" vs "las", "hoy" / "mañana" around midnight, plurals.
+ * Covers: R4 · CA1 and CA2 wording · decision T13 (relative sentence instead of a clock)
+ */
 import {
   formatDayHeading,
   formatDuration,

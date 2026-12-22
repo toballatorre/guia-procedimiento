@@ -1,3 +1,9 @@
+/**
+ * What: finding a demo patient by surgery code.
+ * Why: older users type lowercase, extra spaces or spaces around the dash. The code must still work,
+ *      and codes that do not exist (or a patient id typed by mistake) must find nobody.
+ * Covers: HU1
+ */
 import { patientsFile } from '../../src/data';
 import { findPatientByCode, normalizeSurgeryCode } from '../../src/domain';
 

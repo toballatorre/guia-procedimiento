@@ -1,8 +1,9 @@
 import { useRef, useState, type FormEvent } from 'react';
 import { Link, useNavigate } from 'react-router';
-import { getPatientByCode } from '../api';
+import { getPatientByCode, getProcedure } from '../api';
 import { TextField } from '../components/TextField';
 import { paths } from '../routes';
+import { useRecentCodes } from '../state/RecentCodesContext';
 
 const EMPTY_ERROR = 'Escribe el código de tu cirugía.';
 const NOT_FOUND_ERROR = 'No encontramos ese código. Revisa los números e intenta de nuevo.';
@@ -44,9 +45,42 @@ export function CodeEntryPage() {
           Ver mi plan
         </button>
       </form>
+      <RecentCodes />
       <p className="text-secondary">
         ¿Eres del equipo de enfermería? <Link to={paths.nurse}>Ver la lista «Necesita ayuda»</Link>
       </p>
     </div>
+  );
+}
+
+/** «Abiertos en este celular»: one tap to open a surgery again, and «Quitar» for shared phones. */
+function RecentCodes() {
+  const { codes, removeCode } = useRecentCodes();
+  const patients = codes.map((code) => getPatientByCode(code)).filter((patient) => patient !== null);
+  if (patients.length === 0) return null;
+
+  return (
+    <section className="stack" aria-labelledby="recent-codes-title">
+      <h2 id="recent-codes-title">Abiertos en este celular</h2>
+      <ul className="recent-codes">
+        {patients.map((patient) => (
+          <li key={patient.codigo_cirugia} className="recent-codes__item">
+            <Link to={paths.home(patient.codigo_cirugia)} className="recent-codes__link">
+              <strong>{patient.codigo_cirugia}</strong>
+              <span className="text-secondary">{getProcedure(patient.procedimiento_id).nombre}</span>
+            </Link>
+            <button
+              type="button"
+              className="button button--text"
+              aria-label={`Quitar ${patient.codigo_cirugia} de la lista`}
+              onClick={() => removeCode(patient.codigo_cirugia)}
+            >
+              Quitar
+            </button>
+          </li>
+        ))}
+      </ul>
+      <p className="text-secondary text-label">Se guardan solo en este celular.</p>
+    </section>
   );
 }

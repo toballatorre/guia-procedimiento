@@ -341,6 +341,41 @@
   border-block-end: 0.0625rem solid var(--color-outline-variant);
 }
 
+/* A real target (48 px tall) so «Cambiar código» is easy to tap. */
+.app-bar__change {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--touch-target);
+  font-weight: var(--font-weight-bold);
+}
+
+.recent-codes {
+  display: grid;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.recent-codes__item {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-2) var(--space-2) var(--space-4);
+  border: 0.0625rem solid var(--color-outline-variant);
+  border-radius: var(--radius-medium);
+  background: var(--color-surface);
+}
+
+.recent-codes__link {
+  display: grid;
+  min-height: var(--touch-target);
+  align-content: center;
+  flex: 1 1 12rem;
+}
+
 .app-bar__title {
   margin: 0;
   font-size: var(--font-size-body);
@@ -598,4 +633,12 @@ body {
   .progress__bar {
     border: 0.0625rem solid CanvasText;
   }
+}
+
+/* Only the code is underlined, so the card does not read as a block of underlined text. */
+.recent-codes__link {
+  text-decoration: none;
+}
+.recent-codes__link strong {
+  text-decoration: underline;
 }

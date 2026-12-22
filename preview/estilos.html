@@ -1,0 +1,860 @@
+<!DOCTYPE html>
+<html lang="es-CL">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Estilos de la guía del paciente</title>
+<meta name="claude:search" content="Vista previa de estilos de una guía para preparar una cirugía ambulatoria, inspirada en Material 3. Muestra en marcos de celular el ingreso de código, el siguiente paso, el plan por día y el aviso de cambio de fecha, además del panel de enfermería y una paleta con su contraste. Es una guía de estilo con datos de ejemplo ficticios.">
+<style>/*
+ * Design tokens, inspired by Material Design 3 (color roles, type scale, shape, 4-point spacing),
+ * adapted for older adults: larger base text, 48 px touch targets and AA contrast on every pair.
+ *
+ * Every size is in rem so browser zoom and "text size 200 %" scale the whole UI together (R5, CA4).
+ * Contrast ratios are checked by tests/unit/contrast.test.ts; keep the list there in sync.
+ */
+:root {
+  /* ---------- Color roles ---------- */
+  /* Brand */
+  --color-primary: #0b57d0;               /* 6.39:1 on surface */
+  --color-on-primary: #ffffff;
+  --color-primary-container: #d3e3fd;
+  --color-on-primary-container: #041e49;   /* 12.57:1 on primary-container */
+
+  /* Surfaces */
+  --color-background: #f8fafd;
+  --color-surface: #ffffff;
+  --color-surface-container: #e9eef6;
+  --color-on-surface: #1f1f1f;             /* 15.76:1 on background */
+  --color-on-surface-variant: #444746;     /* 8.98:1 on background: secondary text */
+
+  /* Lines. `outline` is for component boundaries (≥ 3:1, WCAG 1.4.11);
+     `outline-variant` is decorative only and never the only boundary of a control. */
+  --color-outline: #747775;                /* 4.33:1 on background */
+  --color-outline-variant: #c4c7c5;
+
+  /* Status: always paired with an icon and a word, never color alone (R6). */
+  --color-success: #146c2e;                /* "Hecho" */
+  --color-success-container: #c4eed0;
+  --color-on-success-container: #0a3818;
+  --color-warning: #8c4a00;                /* "Atrasado", "Cambió" */
+  --color-warning-container: #ffe0c2;
+  --color-on-warning-container: #5c2f00;
+  --color-error: #b3261e;                  /* "Importante", form errors */
+  --color-error-container: #f9dedc;
+  --color-on-error-container: #601410;
+
+  /* Focus: 3 px ring, ≥ 3:1 against any surface it can sit on. */
+  --focus-ring-color: var(--color-primary);
+  --focus-ring-width: 0.1875rem;           /* 3 px */
+  --focus-ring-offset: 0.125rem;           /* 2 px */
+
+  /* ---------- Typography ---------- */
+  /* System font stack: no web font to download, works offline, renders fast on old phones.
+     Roboto is used where installed (Android), matching Material. */
+  --font-family: Roboto, system-ui, -apple-system, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+  --font-family-numeric: var(--font-family);
+
+  /* Type scale. Base is 18 px instead of Material's 16 px for older readers. */
+  --font-size-label: 1rem;                 /* 16 px: smallest text in the app */
+  --font-size-body: 1.125rem;              /* 18 px */
+  --font-size-title: 1.375rem;             /* 22 px */
+  --font-size-headline: 1.75rem;           /* 28 px */
+  --font-size-display: 2.5rem;             /* 40 px: time of the next step */
+
+  --line-height-tight: 1.25;
+  --line-height-body: 1.5;
+
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-bold: 700;
+
+  /* ---------- Shape (Material 3 corner scale) ---------- */
+  --radius-small: 0.5rem;                  /* 8 px: text fields, small containers */
+  --radius-medium: 0.75rem;                /* 12 px: cards */
+  --radius-large: 1rem;                    /* 16 px: banners, sheets */
+  --radius-full: 999rem;                   /* buttons */
+
+  /* ---------- Spacing (4 px grid) ---------- */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 2.5rem;
+  --space-8: 3rem;
+
+  /* ---------- Sizing ---------- */
+  --touch-target: 3rem;                    /* 48 px minimum (Material and WCAG 2.5.8) */
+  --checkbox-size: 1.5rem;
+  --icon-size: 1.5rem;
+  --content-max-width: 40rem;              /* readable line length on desktop */
+  --content-max-width-wide: 64rem;         /* nurse panel */
+
+  /* ---------- Elevation (tonal first, one soft shadow) ---------- */
+  --elevation-1: 0 0.0625rem 0.125rem rgb(0 0 0 / 0.15), 0 0.0625rem 0.1875rem 0.0625rem rgb(0 0 0 / 0.08);
+
+  /* ---------- Motion ---------- */
+  --motion-duration: 150ms;
+  --motion-easing: cubic-bezier(0.2, 0, 0, 1);  /* Material "standard" */
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --motion-duration: 0ms;
+  }
+}
+/*
+ * Reset, typography, layout and focus.
+ * Breakpoint: 40rem (≈ Material "medium" window). In rem so it also responds to text zoom.
+ */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  /* 100 % keeps the user's browser font setting: never set a px base here. */
+  font-size: 100%;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: var(--font-family);
+  font-size: var(--font-size-body);
+  line-height: var(--line-height-body);
+  color: var(--color-on-surface);
+  background: var(--color-background);
+  /* Long codes like CIR-4821 or addresses never force horizontal scroll (CA4). */
+  overflow-wrap: anywhere;
+}
+
+h1,
+h2,
+h3 {
+  margin: 0 0 var(--space-3);
+  line-height: var(--line-height-tight);
+  font-weight: var(--font-weight-bold);
+}
+
+h1 {
+  font-size: var(--font-size-headline);
+}
+
+h2 {
+  font-size: var(--font-size-title);
+}
+
+h3 {
+  font-size: var(--font-size-body);
+}
+
+p {
+  margin: 0 0 var(--space-4);
+}
+
+ul,
+ol {
+  margin: 0;
+  padding: 0;
+}
+
+img,
+svg {
+  max-width: 100%;
+  flex-shrink: 0;
+}
+
+a {
+  color: var(--color-primary);
+  text-underline-offset: 0.15em;
+}
+
+/* Underline links always: color is not the only cue (R6). */
+a:not(.button) {
+  text-decoration: underline;
+}
+
+/* ---------- Focus (CA5) ---------- */
+:focus-visible {
+  outline: var(--focus-ring-width) solid var(--focus-ring-color);
+  outline-offset: var(--focus-ring-offset);
+}
+
+/* Headings receive focus on route change; show a ring only for keyboard users. */
+h1[tabindex='-1']:focus:not(:focus-visible) {
+  outline: none;
+}
+
+/* ---------- Layout ---------- */
+.page {
+  width: 100%;
+  max-width: var(--content-max-width);
+  margin-inline: auto;
+  padding: var(--space-5) var(--space-4) var(--space-8);
+}
+
+.page--wide {
+  max-width: var(--content-max-width-wide);
+}
+
+.stack > * + * {
+  margin-block-start: var(--space-4);
+}
+
+.stack--large > * + * {
+  margin-block-start: var(--space-6);
+}
+
+/* ---------- Skip link ---------- */
+.skip-link {
+  position: absolute;
+  inset-inline-start: var(--space-2);
+  top: var(--space-2);
+  z-index: 10;
+  padding: var(--space-3) var(--space-4);
+  background: var(--color-surface);
+  color: var(--color-primary);
+  border-radius: var(--radius-small);
+  transform: translateY(-200%);
+}
+
+.skip-link:focus {
+  transform: none;
+}
+
+/* ---------- Utilities ---------- */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.text-secondary {
+  color: var(--color-on-surface-variant);
+}
+
+.text-label {
+  font-size: var(--font-size-label);
+}
+/*
+ * Components, Material 3 style: filled and outlined buttons, cards, outlined text field,
+ * linear progress, banners. Every state pairs color with an icon and a word (R6).
+ */
+
+/* ---------- Buttons ---------- */
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-height: var(--touch-target);
+  padding: var(--space-2) var(--space-5);
+  border: 0.0625rem solid transparent;
+  border-radius: var(--radius-full);
+  font: inherit;
+  font-weight: var(--font-weight-medium);
+  line-height: var(--line-height-tight);
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color var(--motion-duration) var(--motion-easing);
+}
+
+.button--filled {
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+}
+
+.button--filled:hover {
+  background: color-mix(in srgb, var(--color-primary) 88%, black);
+}
+
+.button--outlined {
+  background: transparent;
+  color: var(--color-primary);
+  border-color: var(--color-outline);
+}
+
+.button--outlined:hover,
+.button--text:hover {
+  background: color-mix(in srgb, var(--color-primary) 8%, transparent);
+}
+
+.button--text {
+  background: transparent;
+  color: var(--color-primary);
+  padding-inline: var(--space-3);
+}
+
+/* Main action on the home screen: full width on phones. */
+.button--block {
+  width: 100%;
+}
+
+.button:disabled {
+  cursor: not-allowed;
+  background: color-mix(in srgb, var(--color-on-surface) 12%, transparent);
+  color: var(--color-on-surface-variant);
+}
+
+.button__icon {
+  width: var(--icon-size);
+  height: var(--icon-size);
+}
+
+/* ---------- Card ---------- */
+.card {
+  padding: var(--space-5);
+  background: var(--color-surface);
+  border: 0.0625rem solid var(--color-outline-variant);
+  border-radius: var(--radius-medium);
+  box-shadow: var(--elevation-1);
+}
+
+/* The next step: the one big thing on the home screen. */
+.card--next-step {
+  border: 0.125rem solid var(--color-primary);
+}
+
+.next-step__time {
+  display: block;
+  margin-block: var(--space-2) var(--space-4);
+  font-size: var(--font-size-display);
+  font-weight: var(--font-weight-bold);
+  line-height: var(--line-height-tight);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- Step type label: icon + word, no border, no pill (wireframe decision 9) ---------- */
+.step-type {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  font-size: var(--font-size-label);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-on-surface-variant);
+}
+
+.step-type--important {
+  color: var(--color-error);
+}
+
+.step-type__icon {
+  width: 1.25rem;
+  height: 1.25rem;
+}
+
+/* ---------- Status (icon + word) ---------- */
+.status {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  font-size: var(--font-size-label);
+  font-weight: var(--font-weight-bold);
+}
+
+.status--done {
+  color: var(--color-success);
+}
+
+.status--late,
+.status--changed {
+  color: var(--color-warning);
+}
+
+/* ---------- Step list (full plan) ---------- */
+.day-group + .day-group {
+  margin-block-start: var(--space-6);
+}
+
+.step-list {
+  list-style: none;
+}
+
+.step-list > li + li {
+  margin-block-start: var(--space-3);
+}
+
+.step-row {
+  display: grid;
+  grid-template-columns: var(--touch-target) 1fr;
+  gap: var(--space-2) var(--space-3);
+  align-items: start;
+}
+
+/* The whole row is the label, so the touch target is large. */
+.step-row__check {
+  display: grid;
+  place-items: center;
+  width: var(--touch-target);
+  height: var(--touch-target);
+}
+
+.step-row__check input {
+  width: var(--checkbox-size);
+  height: var(--checkbox-size);
+  margin: 0;
+  accent-color: var(--color-primary);
+  cursor: pointer;
+}
+
+.step-row--done .step-row__title {
+  /* Strike-through only reinforces the "Hecho" word next to it. */
+  text-decoration: line-through;
+  text-decoration-thickness: 0.0625rem;
+}
+
+.step-row__title {
+  margin: 0;
+  font-size: var(--font-size-body);
+  font-weight: var(--font-weight-bold);
+}
+
+.step-row__time {
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- Linear progress, thicker than Material's 4 px for visibility ---------- */
+.progress {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.progress__bar {
+  width: 100%;
+  height: 0.75rem;
+  border: 0;
+  border-radius: var(--radius-full);
+  background: var(--color-surface-container);
+  overflow: hidden;
+  appearance: none;
+}
+
+.progress__bar::-webkit-progress-bar {
+  background: var(--color-surface-container);
+  border-radius: var(--radius-full);
+}
+
+.progress__bar::-webkit-progress-value {
+  background: var(--color-primary);
+  border-radius: var(--radius-full);
+}
+
+.progress__bar::-moz-progress-bar {
+  background: var(--color-primary);
+  border-radius: var(--radius-full);
+}
+
+/* ---------- Banners ---------- */
+.banner {
+  display: grid;
+  grid-template-columns: var(--icon-size) 1fr;
+  gap: var(--space-3);
+  padding: var(--space-4) var(--space-5);
+  border-radius: var(--radius-large);
+  border: 0.0625rem solid currentColor;
+}
+
+.banner--warning {
+  background: var(--color-warning-container);
+  color: var(--color-on-warning-container);
+}
+
+.banner--info {
+  background: var(--color-primary-container);
+  color: var(--color-on-primary-container);
+}
+
+.banner__title {
+  margin: 0 0 var(--space-1);
+  font-size: var(--font-size-body);
+}
+
+/* ---------- Before / after (R3): the words carry the meaning, the strike-through only reinforces ---------- */
+.before-after {
+  display: grid;
+  gap: var(--space-1);
+  margin: var(--space-2) 0 0;
+}
+
+.before-after__row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--space-2);
+}
+
+.before-after dt {
+  font-weight: var(--font-weight-bold);
+  min-width: 4.5rem;
+}
+
+.before-after dd {
+  margin: 0;
+}
+
+.before-after__old {
+  text-decoration: line-through;
+  color: var(--color-on-surface-variant);
+}
+
+/* ---------- Outlined text field (Material's filled field has low-contrast boundaries) ---------- */
+.field {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.field__label {
+  font-weight: var(--font-weight-bold);
+}
+
+.field__hint {
+  color: var(--color-on-surface-variant);
+  font-size: var(--font-size-label);
+}
+
+.field__input {
+  min-height: 3.5rem;
+  padding: var(--space-3) var(--space-4);
+  border: 0.0625rem solid var(--color-outline);
+  border-radius: var(--radius-small);
+  background: var(--color-surface);
+  color: var(--color-on-surface);
+  font: inherit;
+  font-size: var(--font-size-title);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.field__input:focus-visible {
+  outline-offset: 0;
+  border-color: var(--color-primary);
+}
+
+.field__input[aria-invalid='true'] {
+  border: 0.125rem solid var(--color-error);
+}
+
+.field__error {
+  display: flex;
+  gap: var(--space-2);
+  align-items: start;
+  color: var(--color-error);
+  font-weight: var(--font-weight-bold);
+}
+
+/* ---------- Top app bar ---------- */
+.app-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-4);
+  background: var(--color-surface);
+  border-block-end: 0.0625rem solid var(--color-outline-variant);
+}
+
+.app-bar__title {
+  margin: 0;
+  font-size: var(--font-size-body);
+  font-weight: var(--font-weight-bold);
+}
+
+/* ---------- Demo bar: dotted, clearly not part of the product (decision 8, T12) ---------- */
+.demo-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-4);
+  padding: var(--space-3) var(--space-4);
+  background: var(--color-surface-container);
+  border: 0.125rem dashed var(--color-outline);
+  font-size: var(--font-size-label);
+}
+
+.demo-bar__time {
+  font-weight: var(--font-weight-bold);
+}
+
+/* ---------- Nurse panel: table on wide screens, cards on phones (wireframe decision 7) ---------- */
+.help-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--color-surface);
+}
+
+.help-table th,
+.help-table td {
+  padding: var(--space-3) var(--space-4);
+  text-align: start;
+  vertical-align: top;
+  border-block-end: 0.0625rem solid var(--color-outline-variant);
+}
+
+.help-table th {
+  font-size: var(--font-size-label);
+  color: var(--color-on-surface-variant);
+}
+
+@media (max-width: 40rem) {
+  .help-table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+  }
+
+  .help-table,
+  .help-table tbody,
+  .help-table tr,
+  .help-table td {
+    display: block;
+  }
+
+  .help-table tr {
+    margin-block-end: var(--space-3);
+    padding: var(--space-4);
+    border: 0.0625rem solid var(--color-outline-variant);
+    border-radius: var(--radius-medium);
+    box-shadow: var(--elevation-1);
+  }
+
+  .help-table td {
+    padding: var(--space-1) 0;
+    border: 0;
+  }
+
+  /* Each cell shows its column name, since the header is hidden visually.
+     display: block drops table semantics in some browsers: the markup keeps explicit
+     role="table" / "row" / "cell" attributes to preserve them for screen readers. */
+  .help-table td::before {
+    content: attr(data-label) ': ';
+    font-weight: var(--font-weight-bold);
+  }
+}
+
+/* ---------- Forced colors (Windows high contrast) ---------- */
+@media (forced-colors: active) {
+  .button,
+  .card,
+  .banner,
+  .progress__bar {
+    border: 0.0625rem solid CanvasText;
+  }
+}
+
+:root{color-scheme:light}
+.intro{padding-block-end:0}
+.screens{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,22.5rem),1fr));gap:var(--space-6);align-items:start}
+.screen__name{margin:0 0 var(--space-2);font-size:var(--font-size-label);font-weight:var(--font-weight-bold);color:var(--color-on-surface-variant)}
+.phone{max-width:22.5rem;background:var(--color-background);border:0.0625rem solid var(--color-outline);border-radius:var(--radius-large);overflow:hidden}
+.phone__body{padding:var(--space-5) var(--space-4)}
+.nurse,.tokens{margin-block-start:var(--space-8)}
+.scroll{overflow-x:auto}
+.swatches{list-style:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(10rem,1fr));gap:var(--space-3)}
+.swatches li{padding:var(--space-4);border-radius:var(--radius-medium);font-size:var(--font-size-label);min-height:6rem}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#t-inicio">Saltar al contenido</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-hacer" viewBox="0 0 24 24"><path fill="currentColor" d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/></symbol>
+  <symbol id="i-nohacer" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm0 2a8 8 0 0 1 6.3 12.9L7.1 5.7A8 8 0 0 1 12 4ZM4 12a8 8 0 0 1 1.7-4.9l11.2 11.2A8 8 0 0 1 4 12Z"/></symbol>
+  <symbol id="i-llevar" viewBox="0 0 24 24"><path fill="currentColor" d="M10 2h4a2 2 0 0 1 2 2v2h4a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4V4a2 2 0 0 1 2-2Zm0 4h4V4h-4v2ZM4 8v11h16V8H4Z"/></symbol>
+  <symbol id="i-importante" viewBox="0 0 24 24"><path fill="currentColor" d="M1 21 12 2l11 19H1Zm3.5-2h15L12 6 4.5 19ZM11 10h2v5h-2v-5Zm0 6h2v2h-2v-2Z"/></symbol>
+  <symbol id="i-hecho" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm-1.5 14.5-4-4 1.4-1.4 2.6 2.6 5.6-5.6 1.4 1.4-7 7Z"/></symbol>
+  <symbol id="i-cambio" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm0 18a8 8 0 1 1 0-16 8 8 0 0 1 0 16Zm.5-13H11v6l5.2 3.2.8-1.3-4.5-2.7V7Z"/></symbol>
+</svg>
+
+<header class="intro page page--wide">
+  <h1>Estilos de la guía del paciente</h1>
+  <p class="text-secondary">Inspirados en Material 3, con texto base de 18 px, botones de 48 px y contraste AA en cada par. Las pantallas usan el CSS real del proyecto. Los datos salen de los JSON del desafío, con la hora simulada en el lunes 11 de enero a las 09:00. En el inicio y el plan se supone que la persona ya marcó S1 y S2.</p>
+</header>
+
+<main class="page page--wide">
+  <div class="screens">
+
+    <section class="screen" aria-labelledby="t-ingreso">
+      <p class="screen__name" id="t-ingreso">1 · Ingreso de código</p>
+      <div class="phone">
+        <div class="app-bar"><p class="app-bar__title">Prepara tu procedimiento</p></div>
+        <div class="phone__body stack">
+          <h2>Escribe el código de tu cirugía</h2>
+          <p class="text-secondary">Está en la hoja que te entregaron en el centro.</p>
+          <div class="field">
+            <label class="field__label" for="codigo">Código de tu cirugía</label>
+            <span class="field__hint" id="codigo-ayuda">Por ejemplo: CIR-4821</span>
+            <input class="field__input" id="codigo" aria-describedby="codigo-ayuda codigo-error" aria-invalid="true" value="CIR-4812" autocomplete="off">
+            <p class="field__error" id="codigo-error"><svg class="step-type__icon" aria-hidden="true"><use href="#i-importante"/></svg>No encontramos ese código. Revisa los números e intenta de nuevo.</p>
+          </div>
+          <button class="button button--filled button--block" type="button">Ver mi plan</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="screen" aria-labelledby="t-inicio">
+      <p class="screen__name" id="t-inicio">2 · Inicio: el siguiente paso</p>
+      <div class="phone">
+        <div class="app-bar"><p class="app-bar__title">CIR-4821</p><a class="button button--text" href="#t-plan">Ver todo</a></div>
+        <div class="phone__body stack">
+          <p class="text-secondary">Tu cirugía es mañana a las 08:30</p>
+          <article class="card card--next-step" aria-labelledby="paso-s3">
+            <p class="step-type"><svg class="step-type__icon" aria-hidden="true"><use href="#i-hacer"/></svg>Hacer</p>
+            <h2 id="paso-s3">Ducha con jabón especial</h2>
+            <span class="next-step__time">21:00</span>
+            <p>Hoy, lunes 11 de enero. Dúchate la noche anterior con el jabón que te entregaron.</p>
+            <button class="button button--filled button--block" type="button"><svg class="button__icon" aria-hidden="true"><use href="#i-hacer"/></svg>Ya lo hice</button>
+          </article>
+          <div class="progress">
+            <label for="avance">Llevas 2 de 7 pasos</label>
+            <progress class="progress__bar" id="avance" max="7" value="2">2 de 7</progress>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="screen" aria-labelledby="t-cambio">
+      <p class="screen__name" id="t-cambio">4 · Aviso de cambio de fecha (CA3)</p>
+      <div class="phone">
+        <div class="app-bar"><p class="app-bar__title">CIR-4821</p></div>
+        <div class="phone__body stack">
+          <div class="banner banner--warning" role="status">
+            <svg class="button__icon" aria-hidden="true"><use href="#i-cambio"/></svg>
+            <div>
+              <h2 class="banner__title">Tu cirugía cambió de fecha</h2>
+              <p>Ahora es el miércoles 13 de enero a las 10:00. Motivo: cambio de pabellón. Cambiaron las horas de 7 pasos. Estos son los más importantes:</p>
+              <h3>Última comida</h3>
+              <dl class="before-after">
+                <div class="before-after__row"><dt>Antes:</dt><dd class="before-after__old">desde las 00:30 del martes 12 de enero</dd></div>
+                <div class="before-after__row"><dt>Ahora:</dt><dd>desde las 02:00 del miércoles 13 de enero</dd></div>
+              </dl>
+              <h3>Llegar al centro</h3>
+              <dl class="before-after">
+                <div class="before-after__row"><dt>Antes:</dt><dd class="before-after__old">a las 06:30 del martes 12 de enero</dd></div>
+                <div class="before-after__row"><dt>Ahora:</dt><dd>a las 08:00 del miércoles 13 de enero</dd></div>
+              </dl>
+            </div>
+          </div>
+          <a class="button button--outlined button--block" href="#t-plan">Ver el plan con las horas nuevas</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="screen" aria-labelledby="t-plan">
+      <p class="screen__name" id="t-plan">3 · Plan completo por día</p>
+      <div class="phone">
+        <div class="app-bar"><p class="app-bar__title">Tu plan completo</p></div>
+        <div class="phone__body">
+          <section class="day-group" aria-labelledby="d-05">
+            <h2 id="d-05">Martes 5 de enero</h2>
+            <ul class="step-list">
+              <li class="step-row step-row--done">
+                <label class="step-row__check"><input type="checkbox" checked aria-labelledby="s1-t"></label>
+                <div>
+                  <p class="status status--done"><svg class="step-type__icon" aria-hidden="true"><use href="#i-hecho"/></svg>Hecho</p>
+                  <h3 class="step-row__title" id="s1-t">Suspender el medicamento indicado</h3>
+                  <p class="step-row__time text-secondary">Desde las 08:30</p>
+                </div>
+              </li>
+            </ul>
+          </section>
+          <section class="day-group" aria-labelledby="d-11">
+            <h2 id="d-11">Lunes 11 de enero</h2>
+            <ul class="step-list">
+              <li class="step-row">
+                <label class="step-row__check"><input type="checkbox" aria-labelledby="s3-t"></label>
+                <div>
+                  <p class="step-type"><svg class="step-type__icon" aria-hidden="true"><use href="#i-hacer"/></svg>Hacer</p>
+                  <h3 class="step-row__title" id="s3-t">Ducha con jabón especial</h3>
+                  <p class="step-row__time">A las 21:00</p>
+                </div>
+              </li>
+            </ul>
+          </section>
+          <section class="day-group" aria-labelledby="d-12">
+            <h2 id="d-12">Martes 12 de enero</h2>
+            <ul class="step-list">
+              <li class="step-row">
+                <label class="step-row__check"><input type="checkbox" aria-labelledby="s4-t"></label>
+                <div>
+                  <p class="step-type"><svg class="step-type__icon" aria-hidden="true"><use href="#i-nohacer"/></svg>No hacer</p>
+                  <p class="step-type step-type--important"><svg class="step-type__icon" aria-hidden="true"><use href="#i-importante"/></svg>Importante</p>
+                  <h3 class="step-row__title" id="s4-t">Última comida</h3>
+                  <p class="step-row__time">Desde las 00:30</p>
+                </div>
+              </li>
+              <li class="step-row">
+                <label class="step-row__check"><input type="checkbox" aria-labelledby="s9-t"></label>
+                <div>
+                  <p class="step-type"><svg class="step-type__icon" aria-hidden="true"><use href="#i-llevar"/></svg>Llevar</p>
+                  <h3 class="step-row__title" id="s9-t">Ropa cómoda</h3>
+                  <p class="step-row__time">A las 05:30</p>
+                </div>
+              </li>
+              <li class="step-row">
+                <label class="step-row__check"><input type="checkbox" aria-labelledby="s5-t"></label>
+                <div>
+                  <p class="step-type"><svg class="step-type__icon" aria-hidden="true"><use href="#i-hacer"/></svg>Hacer</p>
+                  <p class="step-type step-type--important"><svg class="step-type__icon" aria-hidden="true"><use href="#i-importante"/></svg>Importante</p>
+                  <h3 class="step-row__title" id="s5-t">Llegar al centro</h3>
+                  <p class="step-row__time">A las 06:30</p>
+                </div>
+              </li>
+            </ul>
+          </section>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <section class="nurse stack" aria-labelledby="t-enf">
+    <p class="screen__name" id="t-enf">7 · Panel de enfermería en escritorio (CA7). En celular, las filas pasan a tarjetas.</p>
+    <div class="demo-bar"><span>Demo · Hora simulada:</span><span class="demo-bar__time">lunes 11 de enero, 09:00</span><button class="button button--outlined" type="button">Usar hora real</button></div>
+    <div class="card">
+      <h2>Necesita ayuda</h2>
+      <p class="text-secondary">Revisado a las 09:00 del lunes 11 de enero. Personas con cirugía en menos de 24 horas y un paso importante sin marcar.</p>
+      <div class="scroll">
+        <table class="help-table" role="table">
+          <thead role="rowgroup"><tr role="row"><th role="columnheader">Paciente</th><th role="columnheader">Cirugía</th><th role="columnheader">Faltan</th><th role="columnheader">Paso importante sin marcar</th></tr></thead>
+          <tbody role="rowgroup">
+            <tr role="row"><td role="cell" data-label="Paciente">PAC-067</td><td role="cell" data-label="Cirugía">Cirugía de cataratas, hoy a las 14:00</td><td role="cell" data-label="Faltan">5 horas</td><td role="cell" data-label="Paso importante sin marcar">Llegar al centro</td></tr>
+            <tr role="row"><td role="cell" data-label="Paciente">PAC-070</td><td role="cell" data-label="Cirugía">Colonoscopía con sedación, mañana a las 07:30</td><td role="cell" data-label="Faltan">22 horas y 30 minutos</td><td role="cell" data-label="Paso importante sin marcar">Suspender el medicamento indicado, Última comida, Llegar al centro</td></tr>
+            <tr role="row"><td role="cell" data-label="Paciente">PAC-063</td><td role="cell" data-label="Cirugía">Cirugía de vesícula ambulatoria, mañana a las 08:30</td><td role="cell" data-label="Faltan">23 horas y 30 minutos</td><td role="cell" data-label="Paso importante sin marcar">Suspender el medicamento indicado</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="tokens stack" aria-labelledby="t-tokens">
+    <h2 id="t-tokens">Colores y contraste</h2>
+    <p class="text-secondary">Cada par se comprueba en las pruebas automáticas. El mínimo es 4,5:1 para texto y 3:1 para bordes y foco.</p>
+    <ul class="swatches">
+      <li style="background:#0b57d0;color:#fff">Primario<br><b>6,39:1</b> sobre blanco</li>
+      <li style="background:#d3e3fd;color:#041e49">Contenedor primario<br><b>12,57:1</b></li>
+      <li style="background:#1f1f1f;color:#fff">Texto<br><b>15,76:1</b> sobre fondo</li>
+      <li style="background:#444746;color:#fff">Texto secundario<br><b>8,98:1</b></li>
+      <li style="background:#747775;color:#fff">Borde de controles<br><b>4,33:1</b></li>
+      <li style="background:#c4eed0;color:#0a3818">Hecho<br><b>10,36:1</b></li>
+      <li style="background:#ffe0c2;color:#5c2f00">Cambió / atrasado<br><b>8,97:1</b></li>
+      <li style="background:#f9dedc;color:#601410">Importante<br><b>10,29:1</b></li>
+    </ul>
+  </section>
+</main>
+
+</body>
+</html>

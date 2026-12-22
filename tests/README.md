@@ -16,7 +16,7 @@ Cada archivo empieza con un comentario **What / Why / Covers** que dice qué pru
 | `stepStatus.test.ts` | 6 | R2, R4 | «Ya empezó» para el ayuno en curso y «Atrasado» para hacer o llevar con la hora pasada, para no decirle a la persona que se atrasó cuando lo está haciendo bien. |
 | `contrast.test.ts` | 22 | R6, CA6, T19 | 21 pares de color contra WCAG AA, leídos de `tokens.css`, más un chequeo de lectura. |
 | `components.test.tsx` | 15 | R2, R3, R4, R6, HU2, HU3, HU5 | Las piezas de las pantallas por separado: icono + palabra, etiqueta unida a su control, «Antes» y «Ahora» en palabras, «Hecho» además del tachado. |
-| `confirmDialog.test.tsx` | 6 | R6, CA5, HU3 | El diálogo «Deshacer» / «Confirmar (10)»: confirma solo en 0, los dos botones funcionan al tiro, el foco parte en «Confirmar», Escape deshace y el aviso se lee una vez. |
+| `confirmDialog.test.tsx` | 6 | R6, CA5, HU3 | El diálogo «Deshacer» / «Confirmar (10)»: confirma solo en 0, los dos botones funcionan de inmediato, el foco parte en «Confirmar», Escape deshace y el aviso se lee una vez. |
 | `demoBar.test.tsx` | 4 | CA3, CA7, T12 | La barra de demo: muestra la hora simulada, la mueve, pasa a hora real y aplica el cambio de fecha. Es lo que usa quien evalúa. |
 | `routes.test.tsx` | 14 | R6, CA5, HU1 | Cada ruta abre su pantalla, código inexistente, 404, foco al cambiar de pantalla y «Saltar al contenido». |
 | `state.test.tsx` | 15 | R2, R3, R7, HU3, HU5, HU6 | Hora simulada, marcar y desmarcar, guardado en el navegador, fallas del guardado, cambio de fecha y lista de enfermería. |

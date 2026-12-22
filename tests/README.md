@@ -19,6 +19,7 @@ Cada archivo empieza con un comentario **What / Why / Covers** que dice qué pru
 | `confirmDialog.test.tsx` | 6 | R6, CA5, HU3 | El diálogo «Deshacer» / «Confirmar (10)»: confirma solo en 0, los dos botones funcionan de inmediato, el foco parte en «Confirmar», Escape deshace y el aviso se lee una vez. |
 | `demoBar.test.tsx` | 5 | CA3, CA7, T12 | El botón flotante «Demo» y su panel: la hora simulada en el nombre del botón, abrir y cerrar (también con Escape, con el foco de vuelta en el botón), mover la hora, pasar a hora real y aplicar el cambio de fecha. Es lo que usa quien evalúa. |
 | `pages.test.tsx` | 19 | R2, R3, R4, R7, CA1, CA2, CA3, CA7, HU1–HU6 | Las 5 pantallas con los datos reales: el código con minúsculas, «Tu cirugía es mañana a las 08:30», «Ya lo hice» con el diálogo, el plan por día con «Antes» y «Ahora», la dirección decodificada, compartir y la lista de enfermería en orden de urgencia. |
+| `offlineNotice.test.tsx` | 3 | Fase 6, R6 | El aviso «Puedes usar la guía sin internet»: aparece cuando la app quedó guardada, se anuncia sin mover el foco y no vuelve después de «Entendido». |
 | `routes.test.tsx` | 14 | R6, CA5, HU1 | Cada ruta abre su pantalla, código inexistente, 404, foco al cambiar de pantalla y «Saltar al contenido». |
 | `state.test.tsx` | 18 | R2, R3, R7, HU3, HU5, HU6 | Hora simulada (y que se mantenga al escribir otra URL o recargar), marcar y desmarcar, guardado en el navegador, fallas del guardado, cambio de fecha y lista de enfermería. |
 | `patients.test.ts` | 9 | HU1 | Buscar por código con minúsculas y espacios; códigos que no existen. |
@@ -41,9 +42,10 @@ Si tu máquina ya tiene Chromium, puedes usarlo con `PW_CHROMIUM_PATH=/ruta/a/ch
 | `ca4-reflow.spec.ts` | 22 (11 × 2) | R5, CA4 | Las 5 rutas, con y sin cambio, y el panel de demo abierto, a 360 px con el texto al 200 %: sin desplazamiento horizontal y sin texto cortado. |
 | `ca5-keyboard.spec.ts` | 4 (solo escritorio) | R6, CA5, HU3 | «Saltar al contenido» con el primer Tab, llegar a una casilla y marcarla con Espacio, foco visible, el diálogo con Enter y Escape, y el código enviado con Enter. |
 | `ca6-axe.spec.ts` | 24 (12 × 2) | R5, R6, CA6 | axe (WCAG 2.2 A y AA) en las 5 rutas con y sin cambio (con el botón «Demo» flotando encima), el panel de demo abierto y el diálogo: cero errores críticos o serios. |
+| `offline.spec.ts` | 4 (2 × 2) | Fase 6, R8 | El manifiesto tiene nombre, colores e iconos de 192 y 512 px. Después de la primera visita, la guía abre sin internet, también en una ruta que no se abrió antes, y se puede marcar un paso. |
 | `ca7-nurse.spec.ts` | 4 (2 × 2) | R7, CA7, HU6 | `/enfermeria?ahora=2027-01-11T09:00` muestra PAC-067, PAC-070 y PAC-063 en ese orden, también como tarjetas en el celular; al mover la hora, la lista queda vacía. |
 
-En total son 58 casos (más 4 omitidos a propósito: el teclado no se prueba en el celular). En GitHub Actions corren en un trabajo aparte (`e2e`), y si fallan, el reporte queda como artefacto del run.
+En total son 62 casos (más 4 omitidos a propósito: el teclado no se prueba en el celular). En GitHub Actions corren en un trabajo aparte (`e2e`), y si fallan, el reporte queda como artefacto del run.
 
 ## Al agregar pruebas
 

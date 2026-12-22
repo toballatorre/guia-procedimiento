@@ -86,7 +86,7 @@ describe('next step (HU2)', () => {
     expect(screen.getByRole('progressbar', { name: 'Llevas 1 de 7 pasos' })).toBeInTheDocument();
     fireEvent.click(within(screen.getByRole('dialog')).getByRole('button', { name: 'Confirmar' }));
     expect(screen.queryByRole('dialog')).toBeNull();
-    expect(screen.getByRole('status')).toHaveTextContent('Marcaste «Suspender el medicamento indicado» como hecho.');
+    expect(within(screen.getByRole('main')).getByRole('status')).toHaveTextContent('Marcaste «Suspender el medicamento indicado» como hecho.');
   });
 
   it('«Deshacer» unmarks the step', () => {
@@ -142,7 +142,7 @@ describe('full plan (HU3)', () => {
     expect(screen.getByRole('progressbar', { name: 'Llevas 1 de 7 pasos' })).toBeInTheDocument();
     fireEvent.click(checkbox);
     expect(screen.getByRole('progressbar', { name: 'Llevas 0 de 7 pasos' })).toBeInTheDocument();
-    expect(screen.getByRole('status')).toHaveTextContent('Desmarcaste «Llegar al centro».');
+    expect(within(screen.getByRole('main')).getByRole('status')).toHaveTextContent('Desmarcaste «Llegar al centro».');
   });
 
   it('with the change applied, shows «Antes» and «Ahora» for the last meal and the arrival (CA3)', () => {
@@ -179,7 +179,7 @@ describe('companion view (HU4)', () => {
     renderAt('/plan/CIR-4821/acompanante');
     await act(async () => fireEvent.click(screen.getByRole('button', { name: 'Compartir el plan' })));
     expect(writeText).toHaveBeenCalledWith(expect.stringContaining('/plan/CIR-4821/acompanante'));
-    expect(screen.getByRole('status')).toHaveTextContent('Enlace copiado');
+    expect(within(screen.getByRole('main')).getByRole('status')).toHaveTextContent('Enlace copiado');
   });
 
   it('uses the share sheet when the browser has one', async () => {

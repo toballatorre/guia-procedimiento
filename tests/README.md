@@ -19,7 +19,7 @@ Cada archivo empieza con un comentario **What / Why / Covers** que dice qué pru
 | `confirmDialog.test.tsx` | 6 | R6, CA5, HU3 | El diálogo «Deshacer» / «Confirmar (10)»: confirma solo en 0, los dos botones funcionan de inmediato, el foco parte en «Confirmar», Escape deshace y el aviso se lee una vez. |
 | `demoBar.test.tsx` | 4 | CA3, CA7, T12 | La barra de demo: muestra la hora simulada, la mueve, pasa a hora real y aplica el cambio de fecha. Es lo que usa quien evalúa. |
 | `routes.test.tsx` | 14 | R6, CA5, HU1 | Cada ruta abre su pantalla, código inexistente, 404, foco al cambiar de pantalla y «Saltar al contenido». |
-| `state.test.tsx` | 15 | R2, R3, R7, HU3, HU5, HU6 | Hora simulada, marcar y desmarcar, guardado en el navegador, fallas del guardado, cambio de fecha y lista de enfermería. |
+| `state.test.tsx` | 18 | R2, R3, R7, HU3, HU5, HU6 | Hora simulada (y que se mantenga al escribir otra URL o recargar), marcar y desmarcar, guardado en el navegador, fallas del guardado, cambio de fecha y lista de enfermería. |
 | `patients.test.ts` | 9 | HU1 | Buscar por código con minúsculas y espacios; códigos que no existen. |
 | `data.test.ts` | 7 | R8, N°231 | Que los JSON tengan la forma que espera el código y que la dirección se decodifique. |
 

@@ -376,12 +376,6 @@
   flex: 1 1 12rem;
 }
 
-.app-bar__title {
-  margin: 0;
-  font-size: var(--font-size-body);
-  font-weight: var(--font-weight-bold);
-}
-
 /* ---------- Demo bar: dashed, collapsed at the bottom, clearly not part of the product (T12) ---------- */
 /* Floating «Demo» button and its panel. The page keeps room at the end, and focus scrolls
    above the button, so it never hides content for good (WCAG 2.4.11). */

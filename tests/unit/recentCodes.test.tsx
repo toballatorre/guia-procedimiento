@@ -1,5 +1,6 @@
 /**
- * What: «Cambiar código» in the top bar of a surgery, and the «Abiertos en este celular» list on the
+ * What: the top bar exists only inside a surgery («Cambiar código») and on the nurse list
+ *       («Ingresar un código»), with that as its only link, and the «Abiertos en este celular» list on the
  *       code screen: it remembers opened codes, newest first, without repeats, up to 5, saved on the
  *       device, and «Quitar» removes one.
  * Why: the title link alone did not say it was the way to enter another code, and a companion who
@@ -46,11 +47,28 @@ function renderAt(path: string, storage: KeyValueStorage | null = new MemoryStor
 const recentList = () => within(screen.getByRole('region', { name: 'Abiertos en este celular' })).getAllByRole('listitem');
 
 describe('change code and recent codes', () => {
-  it('shows «Cambiar código» in the top bar only inside a surgery, and it goes to the code screen', () => {
+  it('inside a surgery the top bar has only «Cambiar código», and it goes to the code screen', () => {
     renderAt('/plan/CIR-4821/todo');
-    fireEvent.click(within(screen.getByRole('banner')).getByRole('link', { name: 'Cambiar código' }));
+    const links = within(screen.getByRole('banner')).getAllByRole('link');
+    expect(links.map((link) => link.textContent)).toEqual(['Cambiar código']);
+
+    fireEvent.click(links[0]);
     expect(screen.getByRole('heading', { level: 1, name: 'Escribe el código de tu cirugía' })).toBeInTheDocument();
-    expect(within(screen.getByRole('banner')).queryByRole('link', { name: 'Cambiar código' })).not.toBeInTheDocument();
+  });
+
+  it('the nurse list has only «Ingresar un código», and it goes to the code screen', () => {
+    renderAt('/enfermeria');
+    const links = within(screen.getByRole('banner')).getAllByRole('link');
+    expect(links.map((link) => link.textContent)).toEqual(['Ingresar un código']);
+
+    fireEvent.click(links[0]);
+    expect(screen.getByRole('heading', { level: 1, name: 'Escribe el código de tu cirugía' })).toBeInTheDocument();
+  });
+
+  it.each(['/', '/plan/XYZ-0000', '/no-existe'])('%s has no top bar', (path) => {
+    renderAt(path);
+    expect(screen.queryByRole('banner')).not.toBeInTheDocument();
+    expect(screen.queryByRole('link', { name: 'Prepara tu procedimiento' })).not.toBeInTheDocument();
   });
 
   it('shows no list before any code was opened', () => {

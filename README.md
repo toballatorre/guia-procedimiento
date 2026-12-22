@@ -41,7 +41,7 @@ Requiere Node 22.22 o superior.
 ```bash
 npm install
 npm run dev                     # http://localhost:5173
-npm test                        # 184 pruebas de lógica, estado, componentes y pantallas (Vitest)
+npm test                        # 188 pruebas de lógica, estado, componentes y pantallas (Vitest)
 npm run typecheck               # chequeo de tipos
 npm run build && npm run preview   # build de producción (aquí funciona el modo sin conexión)
 npx playwright install chromium    # solo la primera vez
@@ -94,7 +94,7 @@ Cada decisión tiene la alternativa que descarté y por qué. Las de diseño vie
 | D14 | Los controles de la demo van en un botón flotante pequeño «Demo» que abre un panel | Una barra fija al pie, o una barra al final de la página | La barra fija tapaba «Ya lo hice» en el celular (axe: WCAG 2.5.8 y 2.4.11). Una barra al final de la página obligaba a buscarla. El botón ocupa poco espacio y la página deja lugar al final. |
 | D15 | La demo parte el 11-01-2027 a las 09:00, con momentos preparados | Partir con la hora real | Con la hora real, las cirugías de enero están a semanas: todo saldría pendiente y la lista de enfermería vacía. |
 | D16 | La hora elegida se guarda por pestaña (`sessionStorage`) | No guardarla, o guardarla para siempre (`localStorage`) | Al escribir otra URL la hora no se pierde, y una pestaña nueva parte otra vez en la hora de la demo, así que CA7 siempre se ve igual. |
-| D17 | En una cirugía, la barra superior muestra «Cambiar código». La pantalla del código lista «Abiertos en este celular» (hasta 5, con «Quitar») | Solo el enlace del título, o pedir el código de nuevo cada vez | El título no decía que era la forma de volver. Quien acompaña a más de una persona no debería escribir el código cada vez. Se guarda solo el código, que es ficticio, y se puede quitar en un celular compartido. |
+| D17 | La barra superior solo aparece dentro de una cirugía, con un único enlace «Cambiar código», y en enfermería, con «Ingresar un código». En «/» no hay barra. La pantalla del código lista «Abiertos en este celular» (hasta 5, con «Quitar») | Un enlace con el nombre de la app en todas las pantallas | El enlace del título no decía que era la forma de volver, hacía lo mismo que «Cambiar código» y en «/» apuntaba a la misma página. Quien acompaña a más de una persona no debería escribir el código cada vez. Se guarda solo el código, que es ficticio, y se puede quitar en un celular compartido. |
 
 ### Técnicas
 

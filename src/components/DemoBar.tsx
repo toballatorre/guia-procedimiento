@@ -1,12 +1,17 @@
 /**
- * Demo controls (decisions T12 and 3 of the plan): always present, collapsed at the bottom,
- * dashed so it reads as "not part of the product". Moves the simulated clock and, on a
- * patient's screens, applies or reverts the simulated date change (CA3).
+ * Demo controls (decisions T12 and 3 of the plan): a small floating «Demo» button in the
+ * bottom corner opens a dashed panel, so it reads as "not part of the product". The panel moves
+ * the simulated clock and, on a patient's screens, applies or reverts the date change (CA3).
+ *
+ * A full-width sticky bar was tried first: on phones it covered «Ya lo hice» (WCAG 2.5.8 and
+ * 2.4.11, found by axe in CA6). The button is small, and the page keeps room below it.
  */
+import { useEffect, useId, useRef, useState } from 'react';
 import { useMatch } from 'react-router';
 import { getPatientByCode, getScheduleChange } from '../api';
 import { formatLongDate, formatTime, parseLocalDateTime, toLocalDateTimeString } from '../domain';
 import { useClock } from '../state/ClockContext';
+import { Icon } from './Icon';
 import { useScheduleChange } from '../state/ScheduleChangeContext';
 
 export const DEMO_PRESETS = [
@@ -24,12 +29,48 @@ export function DemoBar() {
   const isApplied = patient ? scheduleChange.isChangeApplied(patient) : false;
 
   const nowText = `${formatLongDate(now)}, ${formatTime(now)}`;
+  const modeText = isSimulated ? 'Hora simulada' : 'Hora real';
+
+  const [isOpen, setIsOpen] = useState(false);
+  const panelId = useId();
+  const titleId = useId();
+  const panelRef = useRef<HTMLElement>(null);
+  const buttonRef = useRef<HTMLButtonElement>(null);
+  const hasToggled = useRef(false);
+
+  // Opening moves focus into the panel; closing returns it to the button (not on first load).
+  useEffect(() => {
+    if (!hasToggled.current) return;
+    if (isOpen) panelRef.current?.focus();
+    else buttonRef.current?.focus();
+  }, [isOpen]);
+
+  function toggle(open: boolean) {
+    hasToggled.current = true;
+    setIsOpen(open);
+  }
 
   return (
-    <details className="demo-bar">
-      <summary>
-        Demo · {isSimulated ? 'Hora simulada' : 'Hora real'}: <span className="demo-bar__time">{nowText}</span>
-      </summary>
+    <div className="demo">
+      {isOpen && (
+        <section
+          id={panelId}
+          ref={panelRef}
+          className="demo-panel"
+          aria-labelledby={titleId}
+          tabIndex={-1}
+          onKeyDown={(event) => {
+            if (event.key === 'Escape') toggle(false);
+          }}
+        >
+          <div className="demo-panel__header">
+            <h2 className="demo-panel__title" id={titleId}>
+              Demo · {modeText}: <span className="demo-bar__time">{nowText}</span>
+            </h2>
+            <button type="button" className="button button--text" onClick={() => toggle(false)}>
+              Cerrar
+            </button>
+          </div>
       <div className="demo-bar__body">
         <fieldset className="demo-bar__group">
           <legend>Mover la hora</legend>
@@ -83,6 +124,26 @@ export function DemoBar() {
           </fieldset>
         )}
       </div>
-    </details>
+        </section>
+      )}
+      <button
+        ref={buttonRef}
+        type="button"
+        className="demo-fab"
+        // Hidden while the panel is open: the panel has its own «Cerrar» and Escape.
+        hidden={isOpen}
+        aria-expanded={isOpen}
+        aria-controls={isOpen ? panelId : undefined}
+        onClick={() => toggle(!isOpen)}
+      >
+        <Icon name="reloj" className="button__icon" />
+        Demo
+        {/* The time is in the name for screen readers; on screen it stays small (in the panel). */}
+        <span className="visually-hidden">
+          {' '}
+          ({modeText.toLowerCase()}: {nowText})
+        </span>
+      </button>
+    </div>
   );
 }

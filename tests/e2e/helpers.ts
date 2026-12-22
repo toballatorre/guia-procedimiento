@@ -14,7 +14,7 @@ export async function applyDateChange(page: Page, code = 'CIR-4821') {
   await page.addInitScript((key) => window.localStorage.setItem(key, 'true'), `scheduleChange:${code}`);
 }
 
-/** Opens the collapsed demo bar at the bottom. */
+/** Opens the demo panel with the floating «Demo» button. */
 export async function openDemoBar(page: Page) {
-  await page.getByText(/^Demo · /).click();
+  await page.getByRole('button', { name: /^Demo/ }).click();
 }

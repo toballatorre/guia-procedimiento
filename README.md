@@ -10,6 +10,7 @@ Challenge UC Christus, Problema 4. Guía en el celular para preparar una cirugí
 | --- | --- |
 | Lógica de fechas (R1, R2, R3, R7) | Lista, con pruebas |
 | Estilos (tokens, base, componentes) | Listos, con prueba de contraste AA |
+| Estructura de la app y rutas | Lista |
 | Pantallas en React | Pendiente |
 | Pruebas de interfaz (Playwright + axe) | Pendiente |
 | Modo sin conexión (PWA) | Pendiente |
@@ -20,6 +21,7 @@ Requiere Node 22.22 o superior.
 
 ```bash
 npm install
+npm run dev         # abre la app en http://localhost:5173
 npm test            # pruebas de lógica y contraste (Vitest)
 npm run typecheck   # chequeo de tipos
 ```

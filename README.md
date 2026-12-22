@@ -25,7 +25,7 @@ La demo parte con una **hora simulada**: el lunes 11 de enero de 2027 a las 09:0
 | Qué probar | Dónde |
 | --- | --- |
 | Entrar con un código (acepta minúsculas y espacios) | `/` → escribe `cir-4821`. También existen `CIR-5530` y `CIR-6107`. |
-| El siguiente paso, «Ya lo hice» y el diálogo «Deshacer» / «Confirmar (10)» | `/plan/CIR-4821` |
+| El siguiente paso, «Ya lo hice» y el diálogo «Confirmar (10)» / «Deshacer» | `/plan/CIR-4821` |
 | CA1 y el ayuno en curso | «Demo» → «Martes 12 de enero, 00:00 (ayuno)». También puedes marcar los pasos anteriores en el plan. |
 | CA3: cambio de fecha con «Antes» y «Ahora» | «Demo» → «Aplicar cambio de fecha» → «Ver qué cambió» |
 | La vista del acompañante, la dirección N°231 y compartir | `/plan/CIR-4821/acompanante` |
@@ -41,7 +41,7 @@ Requiere Node 22.22 o superior.
 ```bash
 npm install
 npm run dev                     # http://localhost:5173
-npm test                        # 169 pruebas de lógica, estado, componentes y pantallas (Vitest)
+npm test                        # 170 pruebas de lógica, estado, componentes y pantallas (Vitest)
 npm run typecheck               # chequeo de tipos
 npm run build && npm run preview   # build de producción (aquí funciona el modo sin conexión)
 npx playwright install chromium    # solo la primera vez
@@ -85,7 +85,7 @@ Cada decisión tiene la alternativa que descarté y por qué. Las de diseño vie
 | D5 | «Hora límite» en vez de «No hacer» | Dejar «No hacer» | Junto a títulos como «Última comida», «No hacer» parecía decir «no comas tu última comida». El texto del paso explica qué dejar de hacer. |
 | D6 | El cambio de fecha dice «Antes» y «Ahora» en palabras | Solo un tachado o un color | El tachado solo refuerza la palabra. |
 | D7 | Un paso «no hacer» cuya hora llegó dice «Ya empezó»; uno «hacer» o «llevar» dice «Atrasado» | «Atrasado» en todos | El ayuno no está atrasado: está en curso. Decirle «atrasado» a quien lo está haciendo bien lo asusta. |
-| D8 | «Ya lo hice» marca el paso y abre un diálogo «Deshacer» / «Confirmar (10)» que confirma solo a los 10 segundos | Un «¿Seguro?» que bloquea, o marcar sin red de seguridad | Corrige un toque por error sin agregar un paso obligatorio. El foco parte en «Confirmar», Escape deshace y el lector de pantalla anuncia «Se confirmará en 10 segundos» una sola vez. |
+| D8 | «Ya lo hice» marca el paso y abre un diálogo «Confirmar (10)» / «Deshacer» que confirma solo a los 10 segundos. Los botones ocupan todo el ancho, con «Confirmar» primero | Un «¿Seguro?» que bloquea, o marcar sin red de seguridad | Corrige un toque por error sin agregar un paso obligatorio. El foco parte en «Confirmar», Escape deshace y el lector de pantalla anuncia «Se confirmará en 10 segundos» una sola vez. |
 | D9 | El acompañante ve una vista simple del mismo plan | Una cuenta aparte | Ve solo lo que organiza: llegada, dirección, recepción y qué llevar. |
 | D10 | Enfermería: tabla en escritorio y tarjetas en el celular | Una tabla con desplazamiento horizontal | Una tabla ancha no cumple CA4. |
 | D11 | El paciente no ve un reloj, sino «Tu cirugía es mañana a las 08:30». Enfermería sí ve «Revisado a las 09:00 del lunes 11 de enero» | Un reloj en todas las vistas | El celular ya muestra la hora. A la enfermera sí le sirve, porque la regla de 24 horas depende de ella. |
@@ -130,7 +130,7 @@ Cada decisión tiene la alternativa que descarté y por qué. Las de diseño vie
 | Tipo | Cantidad | Qué cubre |
 | --- | --- | --- |
 | Lógica de fechas (Vitest) | 11 de aceptación + 18 de borde | CA1, CA2, CA3 y CA7, leídos de `ejemplos_aceptacion.json`. Bordes: desfase de −11,5 h, cambios de hora de 2027 y límite exacto de 24 h. |
-| Textos, estado, componentes y pantallas (Vitest + Testing Library) | 140 | Frases de fecha, «Ya empezó» y «Atrasado», guardado y sus fallas, diálogo, botón «Demo» y las 5 pantallas con los datos reales. |
+| Textos, estado, componentes y pantallas (Vitest + Testing Library) | 141 | Frases de fecha, «Ya empezó» y «Atrasado», guardado y sus fallas, diálogo, botón «Demo» y las 5 pantallas con los datos reales. |
 | Interfaz (Playwright + axe) | 62 | CA3 a CA7 en escritorio y en un celular de 360 px, y el modo sin conexión. |
 
 Cada archivo de pruebas empieza con un comentario **What / Why / Covers**. El detalle está en [`tests/README.md`](tests/README.md). GitHub Actions corre todo en cada pull request.

@@ -461,8 +461,8 @@ body {
 
 .dialog__actions {
   display: flex;
-  flex-wrap: wrap;
-  justify-content: flex-end;
+  flex-direction: column;
+  align-items: stretch;
   gap: var(--space-3);
 }
 

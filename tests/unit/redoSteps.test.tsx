@@ -1,9 +1,11 @@
 /**
  * What: when the surgery date changes, a marked step whose new time has not arrived yet is unmarked,
  *       the notice and the step say why, and «Volver a la fecha original» marks it again. Marked
- *       steps whose new time already passed stay marked.
+ *       steps whose new time already passed stay marked, and so does «Suspender el medicamento
+ *       indicado» (S1), whatever its new time.
  * Why: with a later date the fast, the shower or the arrival happen again at the new time. Leaving
- *      them marked would tell the person they are done when they are not.
+ *      them marked would tell the person they are done when they are not. Unmarking the medication
+ *      could read as "you can take it again", which only the medical team can say.
  * Covers: R3 · HU3, HU5 · decision D12
  */
 import { fireEvent, render, screen, within } from '@testing-library/react';
@@ -59,6 +61,10 @@ describe('getStepsToRedo (D12)', () => {
     expect(getStepsToRedo(changes, ['S2'], parseLocalDateTime('2027-01-11T09:30'))).toEqual([]);
   });
 
+  it('keeps «Suspender el medicamento indicado» (S1) marked even when its new time has not arrived', () => {
+    expect(getStepsToRedo(changes, ['S1', 'S2'], parseLocalDateTime('2027-01-11T09:00'))).toEqual(['S2']);
+  });
+
   it('ignores steps that are not marked', () => {
     expect(getStepsToRedo(changes, [], parseLocalDateTime('2027-01-11T09:00'))).toEqual([]);
   });
@@ -86,6 +92,18 @@ describe('applying the date change in the plan', () => {
     expect(documentsCheckbox()).toBeChecked();
     expect(screen.queryByText(/Desmarcamos/)).not.toBeInTheDocument();
     expect(within(documentsCheckbox().closest('li')!).getByText('Ya lo marcaste. Revisa la nueva hora.')).toBeInTheDocument();
+  });
+
+  it('leaves the medication step marked, with «Ya lo marcaste. Revisa la nueva hora»', () => {
+    const storage = new MemoryStorage();
+    storage.setItem(doneStepsKey('CIR-5530'), JSON.stringify(['S1', 'S2']));
+    renderPlan('2027-01-11T09:00', storage);
+    openDemoAndClick('Aplicar cambio de fecha');
+
+    const medication = screen.getByRole('checkbox', { name: 'Suspender el medicamento indicado' });
+    expect(medication).toBeChecked();
+    expect(within(medication.closest('li')!).getByText('Ya lo marcaste. Revisa la nueva hora.')).toBeInTheDocument();
+    expect(documentsCheckbox()).not.toBeChecked();
   });
 
   it('marks the step again with «Volver a la fecha original»', () => {

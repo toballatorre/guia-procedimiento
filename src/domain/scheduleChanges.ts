@@ -32,12 +32,22 @@ export function compareSchedules(procedure: Procedure, previousStart: string, ne
 }
 
 /**
+ * Steps that stay marked when the date changes, whatever their new time (decision D12).
+ * «Suspender el medicamento indicado» is S1 in every procedure of the data. Unmarking it could
+ * read as "you can take the medication again", which only the medical team can say.
+ * The data has no field for this, so it goes by `paso_id`.
+ */
+export const STEPS_KEPT_MARKED_ON_CHANGE: readonly string[] = ['S1'];
+
+/**
  * Decision D12: marked steps that the new date moves to a time that has not arrived yet.
  * The person has to do them again at the new time (for example, the fast now starts later),
- * so they are unmarked. Marked steps whose new time already passed stay marked.
+ * so they are unmarked. Marked steps whose new time already passed stay marked, and so does
+ * stopping the medication (STEPS_KEPT_MARKED_ON_CHANGE).
  */
 export function getStepsToRedo(changes: readonly StepChange[], doneStepIds: readonly string[], now: Date): string[] {
   return changes
+    .filter((change) => !STEPS_KEPT_MARKED_ON_CHANGE.includes(change.paso_id))
     .filter((change) => doneStepIds.includes(change.paso_id) && change.after.getTime() > now.getTime())
     .map((change) => change.paso_id);
 }

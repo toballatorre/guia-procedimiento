@@ -41,7 +41,7 @@ Requiere Node 22.22 o superior.
 ```bash
 npm install
 npm run dev                     # http://localhost:5173
-npm test                        # 182 pruebas de lógica, estado, componentes y pantallas (Vitest)
+npm test                        # 184 pruebas de lógica, estado, componentes y pantallas (Vitest)
 npm run typecheck               # chequeo de tipos
 npm run build && npm run preview   # build de producción (aquí funciona el modo sin conexión)
 npx playwright install chromium    # solo la primera vez
@@ -89,7 +89,7 @@ Cada decisión tiene la alternativa que descarté y por qué. Las de diseño vie
 | D9 | El acompañante ve una vista simple del mismo plan | Una cuenta aparte | Ve solo lo que organiza: llegada, dirección, recepción y qué llevar. |
 | D10 | Enfermería: tabla en escritorio y tarjetas en el celular | Una tabla con desplazamiento horizontal | Una tabla ancha no cumple CA4. |
 | D11 | El paciente no ve un reloj, sino «Tu cirugía es mañana a las 08:30». Enfermería sí ve «Revisado a las 09:00 del lunes 11 de enero» | Un reloj en todas las vistas | El celular ya muestra la hora. A la enfermera sí le sirve, porque la regla de 24 horas depende de ella. |
-| D12 | Si cambia la fecha, un paso marcado cuya nueva hora todavía no llega se desmarca, y la app dice por qué («Lo habías marcado. Con la nueva fecha todavía no te toca»). Si la nueva hora ya pasó, sigue marcado con «Ya lo marcaste. Revisa la nueva hora» | Dejar todos los pasos marcados, o desmarcarlos todos | Si la cirugía se atrasa, el ayuno, la ducha o la llegada vuelven a tocar a la nueva hora: dejarlos marcados diría que ya están hechos. Lo que ya pasó no se puede repetir, así que no se toca. La primera versión dejaba todo marcado; se cambió tras revisar el flujo. |
+| D12 | Si cambia la fecha, un paso marcado cuya nueva hora todavía no llega se desmarca, y la app dice por qué («Lo habías marcado. Con la nueva fecha todavía no te toca»). Si la nueva hora ya pasó, sigue marcado con «Ya lo marcaste. Revisa la nueva hora». «Suspender el medicamento indicado» nunca se desmarca | Dejar todos los pasos marcados, o desmarcarlos todos | Si la cirugía se atrasa, el ayuno, la ducha o la llegada vuelven a tocar a la nueva hora: dejarlos marcados diría que ya están hechos. Lo que ya pasó no se puede repetir, así que no se toca. Desmarcar el medicamento podría leerse como «ya puedes tomarlo», y eso solo lo decide el equipo médico; como los datos no traen un campo para esto, se reconoce por su `paso_id` (S1). La primera versión dejaba todo marcado; se cambió tras revisar el flujo. |
 | D13 | «Llama al centro», sin número | Inventar un teléfono | Los datos no traen teléfonos, y no se inventan datos. |
 | D14 | Los controles de la demo van en un botón flotante pequeño «Demo» que abre un panel | Una barra fija al pie, o una barra al final de la página | La barra fija tapaba «Ya lo hice» en el celular (axe: WCAG 2.5.8 y 2.4.11). Una barra al final de la página obligaba a buscarla. El botón ocupa poco espacio y la página deja lugar al final. |
 | D15 | La demo parte el 11-01-2027 a las 09:00, con momentos preparados | Partir con la hora real | Con la hora real, las cirugías de enero están a semanas: todo saldría pendiente y la lista de enfermería vacía. |

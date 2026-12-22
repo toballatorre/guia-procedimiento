@@ -52,6 +52,17 @@ export function formatStepTime(type: StepType, at: Date): string {
   return `${prefix} ${formatTimeAndDate(at)}`;
 }
 
+/** Same as formatStepTime without the date, for lists already grouped by day: "Desde las 00:30". */
+export function formatStepTimeShort(type: StepType, at: Date): string {
+  const prefix = type === 'no hacer' ? 'Desde' : 'A';
+  return `${prefix} ${withArticle(at)}`;
+}
+
+/** "martes 12 de enero" → "Martes 12 de enero"; "desde las…" → "Desde las…". */
+export function capitalize(text: string): string {
+  return text.charAt(0).toUpperCase() + text.slice(1);
+}
+
 /**
  * Relative sentence for the patient, instead of a clock (decision T13):
  * "Tu cirugía es hoy a las 08:30", "mañana a las 08:30" or "el martes 12 de enero a las 08:30".

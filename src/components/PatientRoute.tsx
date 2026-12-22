@@ -1,6 +1,6 @@
 import { Link, Navigate, Outlet, useLocation, useOutletContext, useParams } from 'react-router';
-import { patientsFile } from '../data';
-import { findPatientByCode, normalizeSurgeryCode, type DemoPatient } from '../domain';
+import { getPatientByCode } from '../api';
+import { normalizeSurgeryCode, type DemoPatient } from '../domain';
 
 interface PatientContext {
   patient: DemoPatient;
@@ -13,7 +13,7 @@ interface PatientContext {
 export function PatientRoute() {
   const { code = '' } = useParams();
   const { pathname } = useLocation();
-  const patient = findPatientByCode(patientsFile.pacientes, code);
+  const patient = getPatientByCode(code);
 
   if (!patient) return <PatientNotFound code={code} />;
 

@@ -20,6 +20,7 @@ Cada archivo empieza con un comentario **What / Why / Covers** que dice qué pru
 | `demoBar.test.tsx` | 5 | CA3, CA7, T12 | El botón flotante «Demo» y su panel: la hora simulada en el nombre del botón, abrir y cerrar (también con Escape, con el foco de vuelta en el botón), mover la hora, pasar a hora real y aplicar el cambio de fecha. Es lo que usa quien evalúa. |
 | `pages.test.tsx` | 19 | R2, R3, R4, R7, CA1, CA2, CA3, CA7, HU1–HU6 | Las 5 pantallas con los datos reales: el código con minúsculas, «Tu cirugía es mañana a las 08:30», «Ya lo hice» con el diálogo, el plan por día con «Antes» y «Ahora», la dirección decodificada, compartir y la lista de enfermería en orden de urgencia. |
 | `offlineNotice.test.tsx` | 3 | Fase 6, R6 | El aviso «Puedes usar la guía sin internet»: aparece cuando la app quedó guardada, se anuncia sin mover el foco y no vuelve después de «Entendido». |
+| `recentCodes.test.tsx` | 6 | HU1, R6, D17 | «Cambiar código» en la barra de una cirugía y la lista «Abiertos en este celular»: orden, sin repetidos, máximo 5, guardada en el celular y «Quitar». |
 | `routes.test.tsx` | 14 | R6, CA5, HU1 | Cada ruta abre su pantalla, código inexistente, 404, foco al cambiar de pantalla y «Saltar al contenido». |
 | `state.test.tsx` | 18 | R2, R3, R7, HU3, HU5, HU6 | Hora simulada (y que se mantenga al escribir otra URL o recargar), marcar y desmarcar, guardado en el navegador, fallas del guardado, cambio de fecha y lista de enfermería. |
 | `patients.test.ts` | 9 | HU1 | Buscar por código con minúsculas y espacios; códigos que no existen. |

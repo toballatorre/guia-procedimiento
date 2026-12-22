@@ -1,6 +1,8 @@
+import { useEffect } from 'react';
 import { Link, Navigate, Outlet, useLocation, useOutletContext, useParams } from 'react-router';
 import { getPatientByCode } from '../api';
 import { normalizeSurgeryCode, type DemoPatient } from '../domain';
+import { useRecentCodes } from '../state/RecentCodesContext';
 
 interface PatientContext {
   patient: DemoPatient;
@@ -14,6 +16,13 @@ export function PatientRoute() {
   const { code = '' } = useParams();
   const { pathname } = useLocation();
   const patient = getPatientByCode(code);
+  const { addCode } = useRecentCodes();
+  const canonicalCode = patient?.codigo_cirugia;
+
+  // Remember every surgery opened on this device, for «Abiertos en este celular».
+  useEffect(() => {
+    if (canonicalCode) addCode(canonicalCode);
+  }, [canonicalCode, addCode]);
 
   if (!patient) return <PatientNotFound code={code} />;
 

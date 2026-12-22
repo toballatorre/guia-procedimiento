@@ -1,5 +1,6 @@
 import { useRef } from 'react';
 import { Link, Outlet, useMatch } from 'react-router';
+import { getPatientByCode } from '../api';
 import { useFocusOnNavigate } from '../hooks/useFocusOnNavigate';
 import { DemoBar } from './DemoBar';
 import { OfflineNotice } from './OfflineNotice';
@@ -11,6 +12,8 @@ export function Layout() {
   useFocusOnNavigate(mainRef);
   // The nurse table needs more width than the patient screens.
   const isWide = useMatch('/enfermeria') !== null;
+  const planMatch = useMatch('/plan/:code/*');
+  const patient = planMatch?.params.code ? getPatientByCode(planMatch.params.code) : null;
 
   return (
     <>
@@ -21,6 +24,12 @@ export function Layout() {
         <Link to="/" className="app-bar__title">
           Prepara tu procedimiento
         </Link>
+        {/* The code itself is already in the page header; here only the way back to enter another one. */}
+        {patient && (
+          <Link to="/" className="app-bar__change">
+            Cambiar código
+          </Link>
+        )}
       </header>
       <OfflineNotice />
       <main id={MAIN_CONTENT_ID} ref={mainRef} className={isWide ? 'page page--wide' : 'page'} tabIndex={-1}>

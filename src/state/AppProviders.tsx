@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react';
 import { ClockProvider } from './ClockContext';
 import { DoneStepsProvider } from './DoneStepsContext';
+import { RecentCodesProvider } from './RecentCodesContext';
 import { ScheduleChangeProvider } from './ScheduleChangeContext';
 import type { KeyValueStorage } from './storage';
 
@@ -16,7 +17,9 @@ export function AppProviders({ children, initialNow, storage }: AppProvidersProp
   return (
     <ClockProvider initialNow={initialNow} {...storageProps}>
       <ScheduleChangeProvider {...storageProps}>
-        <DoneStepsProvider {...storageProps}>{children}</DoneStepsProvider>
+        <DoneStepsProvider {...storageProps}>
+          <RecentCodesProvider {...storageProps}>{children}</RecentCodesProvider>
+        </DoneStepsProvider>
       </ScheduleChangeProvider>
     </ClockProvider>
   );

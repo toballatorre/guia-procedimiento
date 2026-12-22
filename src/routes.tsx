@@ -1,5 +1,6 @@
 import { Route, Routes } from 'react-router';
 import { Layout } from './components/Layout';
+import { PatientRoute } from './components/PatientRoute';
 import { CodeEntryPage } from './pages/CodeEntryPage';
 import { HomePage } from './pages/HomePage';
 import { PlanPage } from './pages/PlanPage';
@@ -21,9 +22,12 @@ export function AppRoutes() {
     <Routes>
       <Route element={<Layout />}>
         <Route index element={<CodeEntryPage />} />
-        <Route path="plan/:code" element={<HomePage />} />
-        <Route path="plan/:code/todo" element={<PlanPage />} />
-        <Route path="plan/:code/acompanante" element={<CompanionPage />} />
+        <Route path="plan/:code" element={<PatientRoute />}>
+          <Route index element={<HomePage />} />
+          <Route path="todo" element={<PlanPage />} />
+          <Route path="acompanante" element={<CompanionPage />} />
+          <Route path="*" element={<NotFoundPage />} />
+        </Route>
         <Route path="enfermeria" element={<NursePage />} />
         <Route path="*" element={<NotFoundPage />} />
       </Route>

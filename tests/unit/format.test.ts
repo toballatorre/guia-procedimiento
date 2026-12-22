@@ -1,0 +1,43 @@
+import {
+  formatDayHeading,
+  formatDuration,
+  formatStepTime,
+  formatSurgeryWhen,
+  formatTimeAndDate,
+  parseLocalDateTime,
+} from '../../src/domain';
+
+const at = parseLocalDateTime;
+
+describe('human-readable dates (Spanish UI copy)', () => {
+  it('uses «la» for one o’clock', () => {
+    expect(formatStepTime('no hacer', at('2027-01-12T01:00'))).toBe('Desde la 01:00 del martes 12 de enero');
+  });
+
+  it('capitalizes day headings', () => {
+    expect(formatDayHeading(at('2027-01-11T21:00'))).toBe('Lunes 11 de enero');
+  });
+
+  it('formats the nurse panel review time', () => {
+    expect(`Revisado a ${formatTimeAndDate(at('2027-01-11T09:00'))}`).toBe('Revisado a las 09:00 del lunes 11 de enero');
+  });
+
+  it.each([
+    ['2027-01-12T06:00', 'Tu cirugía es hoy a las 08:30'],
+    ['2027-01-11T09:00', 'Tu cirugía es mañana a las 08:30'],
+    ['2027-01-11T23:59', 'Tu cirugía es mañana a las 08:30'],
+    ['2027-01-05T09:00', 'Tu cirugía es el martes 12 de enero a las 08:30'],
+    ['2027-01-12T10:00', 'Tu cirugía fue el martes 12 de enero a las 08:30'],
+  ])('at %s reads «%s»', (now, expected) => {
+    expect(formatSurgeryWhen(at('2027-01-12T08:30'), at(now))).toBe(expected);
+  });
+
+  it.each([
+    ['2027-01-11T09:00', '2027-01-12T08:30', '23 horas y 30 minutos'],
+    ['2027-01-11T09:00', '2027-01-11T14:00', '5 horas'],
+    ['2027-01-11T09:00', '2027-01-11T10:01', '1 hora y 1 minuto'],
+    ['2027-01-11T09:00', '2027-01-11T09:45', '45 minutos'],
+  ])('from %s to %s reads «%s»', (from, to, expected) => {
+    expect(formatDuration(at(from), at(to))).toBe(expected);
+  });
+});

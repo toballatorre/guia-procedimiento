@@ -348,21 +348,71 @@
 }
 
 /* ---------- Demo bar: dashed, collapsed at the bottom, clearly not part of the product (T12) ---------- */
-.demo-bar {
-  position: sticky;
-  bottom: 0;
-  z-index: 5;
-  max-height: 70vh;
+/* Floating «Demo» button and its panel. The page keeps room at the end, and focus scrolls
+   above the button, so it never hides content for good (WCAG 2.4.11). */
+:root {
+  --demo-reserved-space: calc(var(--touch-target) + 2 * var(--space-4));
+  scroll-padding-block-end: var(--demo-reserved-space);
+}
+
+body {
+  padding-block-end: var(--demo-reserved-space);
+}
+
+.demo-fab {
+  position: fixed;
+  inset-block-end: var(--space-4);
+  inset-inline-end: var(--space-4);
+  z-index: 10;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: var(--touch-target);
+  padding: 0 var(--space-4);
+  border: 0.125rem dashed var(--color-outline);
+  border-radius: var(--radius-full);
+  background: var(--color-surface-container);
+  color: var(--color-on-surface);
+  font: inherit;
+  font-size: var(--font-size-label);
+  font-weight: var(--font-weight-bold);
+  box-shadow: var(--elevation-1);
+  cursor: pointer;
+}
+
+.demo-panel {
+  position: fixed;
+  inset-inline: 0;
+  inset-block-end: 0;
+  z-index: 9;
+  max-height: 75vh;
   overflow-y: auto;
   background: var(--color-surface-container);
   border-block-start: 0.125rem dashed var(--color-outline);
+  box-shadow: var(--elevation-1);
   font-size: var(--font-size-label);
 }
 
-.demo-bar summary {
-  min-height: var(--touch-target);
+.demo-panel__header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
   padding: var(--space-3) var(--space-4);
-  cursor: pointer;
+}
+
+.demo-panel__title {
+  margin: 0;
+  font-size: var(--font-size-label);
+}
+
+.demo-fab[hidden] {
+  display: none;
+}
+
+.demo-fab:hover {
+  background: var(--color-surface);
 }
 
 .demo-bar__time {
@@ -438,6 +488,8 @@
 
 @media (max-width: 40rem) {
   .help-table thead {
+    /* display: block so overflow and clip apply (a table-header-group ignores them). */
+    display: block;
     position: absolute;
     width: 1px;
     height: 1px;
@@ -503,9 +555,12 @@
   font-weight: var(--font-weight-bold);
 }
 
-.help-table th:first-child,
-.help-table td:first-child {
-  white-space: nowrap;
+/* Wide screens only: on phones the cell also holds its column name and must wrap. */
+@media (min-width: 40.0625rem) {
+  .help-table th:first-child,
+  .help-table td:first-child {
+    white-space: nowrap;
+  }
 }
 
 .help-table__steps {

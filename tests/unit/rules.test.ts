@@ -1,4 +1,10 @@
-/** Edge cases for R1, R2 and R7 that the challenge data does not cover. */
+/**
+ * What: edge cases of the date rules that the challenge data does not include.
+ * Why: the data has no fractional offsets near midnight, no DST change and no patient exactly
+ *      24 hours away. These are the bugs that would only show up in production (or at the demo).
+ * Covers: R1 (fractional offsets, DST in April and September 2027, sorting),
+ *         R2 (next step, ties, all done), R7 (24-hour boundary, urgency order)
+ */
 import { proceduresFile } from '../../src/data';
 import {
   addElapsedHours,

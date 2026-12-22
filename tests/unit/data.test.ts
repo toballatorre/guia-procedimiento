@@ -1,4 +1,9 @@
-/** Checks that the data files have the shape the types assume. */
+/**
+ * What: the data files have the shape the TypeScript types assume, and the N°231 address decodes.
+ * Why: JSON imports are cast to our types without runtime checks (src/data/index.ts). If a file
+ *      changed shape (a new step type, a missing procedure), this fails before the UI does.
+ * Covers: R8 (local data) · N°231 address ("Suma si…" in the brief)
+ */
 import { facility, n231Csv, patientsFile, proceduresFile, scheduleChanges } from '../../src/data';
 import { decodeAddress, findProcedure, parseCodeCsv, parseLocalDateTime } from '../../src/domain';
 

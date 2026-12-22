@@ -1,3 +1,9 @@
+/**
+ * What: each route opens its screen; unknown codes and pages get a clear message; focus and skip link.
+ * Why: routing is where links break silently. Focus management is invisible with a mouse but decides
+ *      whether keyboard and screen reader users know the screen changed.
+ * Covers: R6 · CA5 (in part) · WCAG 2.4.1 (skip link) · HU1 (unknown code)
+ */
 import { act, render, screen } from '@testing-library/react';
 import { MemoryRouter, useNavigate } from 'react-router';
 import { AppRoutes } from '../../src/routes';

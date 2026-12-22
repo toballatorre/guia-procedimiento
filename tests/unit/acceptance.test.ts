@@ -1,6 +1,8 @@
 /**
- * CA1, CA2, CA3 and CA7, read straight from ejemplos_aceptacion.json
- * so the expected results are never copied by hand.
+ * What: the acceptance criteria CA1, CA2, CA3 and CA7 from the brief.
+ * Why: these are the exact cases the jury checks. Expected values are read straight from
+ *      ejemplos_aceptacion.json, so the test can never drift from the official answer.
+ * Covers: R1, R3, R7 · CA1, CA2, CA3, CA7
  */
 import examples from '../../src/data/ejemplos_aceptacion.json';
 import { patientsFile, proceduresFile } from '../../src/data';

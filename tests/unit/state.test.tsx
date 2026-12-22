@@ -1,3 +1,11 @@
+/**
+ * What: the injectable clock, done steps, the applied date change and the nurse list, through the
+ *       same hooks the screens use.
+ * Why: the domain tests prove the math; these prove the app wires it correctly: marks persist,
+ *      storage failures do not crash, the demo clock starts where CA7 needs it, and changing the
+ *      date keeps the marks (decision T15).
+ * Covers: R2, R3, R7 · HU3, HU5, HU6 · decisions T2, T12, T15
+ */
 import { act, renderHook } from '@testing-library/react';
 import type { ReactNode } from 'react';
 import { getPatientByCode } from '../../src/api';

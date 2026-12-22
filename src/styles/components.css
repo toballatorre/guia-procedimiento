@@ -438,6 +438,8 @@
 
 @media (max-width: 40rem) {
   .help-table thead {
+    /* display: block so overflow and clip apply (a table-header-group ignores them). */
+    display: block;
     position: absolute;
     width: 1px;
     height: 1px;
@@ -503,9 +505,12 @@
   font-weight: var(--font-weight-bold);
 }
 
-.help-table th:first-child,
-.help-table td:first-child {
-  white-space: nowrap;
+/* Wide screens only: on phones the cell also holds its column name and must wrap. */
+@media (min-width: 40.0625rem) {
+  .help-table th:first-child,
+  .help-table td:first-child {
+    white-space: nowrap;
+  }
 }
 
 .help-table__steps {

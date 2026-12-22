@@ -1,6 +1,6 @@
 /**
  * What: an automatic accessibility review (axe) of the five routes, with and without the date change,
- *       plus the open demo bar and the «Ya lo hice» dialog.
+ *       with the demo bar open, plus the demo bar alone and the «Ya lo hice» dialog.
  * Why: CA6 asks for no critical or serious errors. axe catches what is easy to miss by eye:
  *      missing labels, contrast, roles and duplicated ids.
  * Covers: R5, R6 · CA6 · WCAG 2.2 A and AA
@@ -14,6 +14,7 @@ for (const withChange of [false, true]) {
     test(`CA6: ${route.name}${withChange ? ' (con cambio)' : ''} has no critical or serious errors`, async ({ page }) => {
       if (withChange) await applyDateChange(page);
       await page.goto(route.path);
+      await page.evaluate(() => document.querySelector('details.demo-bar')?.setAttribute('open', ''));
 
       const results = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa']).analyze();
       const serious = results.violations
@@ -24,8 +25,8 @@ for (const withChange of [false, true]) {
   }
 }
 
-// The open demo bar sits on top of the page (sticky), so a page review with it open would flag
-// the buttons it covers. It is a demo control, closed by default: it is reviewed on its own.
+// The demo bar used to be sticky and covered «Ya lo hice» on phones (target-size). It now sits at
+// the end of the page; this checks its own controls once more, in isolation.
 test('CA6: the open demo bar has no critical or serious errors', async ({ page }) => {
   await page.goto('/plan/CIR-4821');
   await page.getByText(/^Demo · /).click();

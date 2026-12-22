@@ -1,10 +1,11 @@
-import { useId, type InputHTMLAttributes } from 'react';
+import { useId, type InputHTMLAttributes, type Ref } from 'react';
 import { Icon } from './Icon';
 
 interface TextFieldProps extends Omit<InputHTMLAttributes<HTMLInputElement>, 'id'> {
   label: string;
   hint?: string;
   error?: string | null;
+  ref?: Ref<HTMLInputElement>;
 }
 
 /** Outlined text field. Label, hint and error are tied to the input with aria-describedby. */

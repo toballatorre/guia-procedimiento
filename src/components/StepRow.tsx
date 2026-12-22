@@ -32,6 +32,7 @@ export function StepRow({ step, change, onToggle }: StepRowProps) {
         </h3>
         <StepStatusLabel status={status} />
         <p className="step-row__time">{formatStepTimeShort(step.tipo, step.at)}</p>
+        <p className="step-row__text">{step.texto_simple}</p>
         {change && (
           <>
             <p className="status status--changed">

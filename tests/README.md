@@ -12,12 +12,13 @@ Cada archivo empieza con un comentario **What / Why / Covers** que dice qué pru
 | --- | --- | --- | --- |
 | `acceptance.test.ts` | 11 | CA1, CA2, CA3, CA7 | Son los casos que revisa el jurado. Los valores esperados se leen de `ejemplos_aceptacion.json`, sin copiarlos a mano. |
 | `rules.test.ts` | 18 | R1, R2, R7 | Bordes que los datos no traen: desfase de −11,5 h, cambios de hora de abril y septiembre de 2027, límite exacto de 24 h, empates de hora. |
-| `format.test.ts` | 15 | R4, CA1, CA2, T13 | Los textos que lee la persona: «Desde las 00:30 del martes 12 de enero», la versión corta «Desde las 00:30», «la 01:00», «hoy» y «mañana», plurales. |
+| `format.test.ts` | 16 | R4, CA1, CA2, T13 | Los textos que lee la persona: «Desde las 00:30 del martes 12 de enero», la versión corta «Desde las 00:30», «el miércoles 13 de enero a las 10:00», «la 01:00», «hoy» y «mañana», plurales. |
 | `stepStatus.test.ts` | 6 | R2, R4 | «Ya empezó» para el ayuno en curso y «Atrasado» para hacer o llevar con la hora pasada, para no decirle a la persona que se atrasó cuando lo está haciendo bien. |
 | `contrast.test.ts` | 22 | R6, CA6, T19 | 21 pares de color contra WCAG AA, leídos de `tokens.css`, más un chequeo de lectura. |
-| `components.test.tsx` | 15 | R2, R3, R4, R6, HU2, HU3, HU5 | Las piezas de las pantallas por separado: icono + palabra, etiqueta unida a su control, «Antes» y «Ahora» en palabras, «Hecho» además del tachado. |
+| `components.test.tsx` | 15 | R2, R3, R4, R6, HU2, HU3, HU5 | Las piezas de las pantallas por separado: icono + palabra, etiqueta unida a su control, «Antes» y «Ahora» en palabras, «Hecho» además del tachado, «Hora límite» en vez de «No hacer». |
 | `confirmDialog.test.tsx` | 6 | R6, CA5, HU3 | El diálogo «Deshacer» / «Confirmar (10)»: confirma solo en 0, los dos botones funcionan de inmediato, el foco parte en «Confirmar», Escape deshace y el aviso se lee una vez. |
 | `demoBar.test.tsx` | 4 | CA3, CA7, T12 | La barra de demo: muestra la hora simulada, la mueve, pasa a hora real y aplica el cambio de fecha. Es lo que usa quien evalúa. |
+| `pages.test.tsx` | 19 | R2, R3, R4, R7, CA1, CA2, CA3, CA7, HU1–HU6 | Las 5 pantallas con los datos reales: el código con minúsculas, «Tu cirugía es mañana a las 08:30», «Ya lo hice» con el diálogo, el plan por día con «Antes» y «Ahora», la dirección decodificada, compartir y la lista de enfermería en orden de urgencia. |
 | `routes.test.tsx` | 14 | R6, CA5, HU1 | Cada ruta abre su pantalla, código inexistente, 404, foco al cambiar de pantalla y «Saltar al contenido». |
 | `state.test.tsx` | 18 | R2, R3, R7, HU3, HU5, HU6 | Hora simulada (y que se mantenga al escribir otra URL o recargar), marcar y desmarcar, guardado en el navegador, fallas del guardado, cambio de fecha y lista de enfermería. |
 | `patients.test.ts` | 9 | HU1 | Buscar por código con minúsculas y espacios; códigos que no existen. |

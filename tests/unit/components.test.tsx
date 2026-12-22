@@ -21,9 +21,10 @@ const schedule = (now: string, done: string[] = []) => buildSchedule(proc01, '20
 const step = (id: string, now = '2027-01-11T09:00', done: string[] = []) => schedule(now, done).find((s) => s.paso_id === id)!;
 
 describe('StepTypeLabel', () => {
-  it('shows the type word and "Importante" for critical steps', () => {
+  it('shows "Hora límite" (not "No hacer", which read as "skip your last meal") and "Importante"', () => {
     render(<StepTypeLabel type="no hacer" critical />);
-    expect(screen.getByText('No hacer')).toBeInTheDocument();
+    expect(screen.getByText('Hora límite')).toBeInTheDocument();
+    expect(screen.queryByText('No hacer')).toBeNull();
     expect(screen.getByText('Importante')).toBeInTheDocument();
   });
 
@@ -110,6 +111,7 @@ describe('StepRow (HU3)', () => {
     const checkbox = screen.getByRole('checkbox', { name: 'Llegar al centro' });
     expect(checkbox).not.toBeChecked();
     expect(screen.getByText('A las 06:30')).toBeInTheDocument();
+    expect(screen.getByText('Llega a la recepción del centro con tu acompañante.')).toBeInTheDocument();
     fireEvent.click(checkbox);
     expect(onToggle).toHaveBeenCalledWith(true);
   });

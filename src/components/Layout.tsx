@@ -1,5 +1,5 @@
 import { useRef } from 'react';
-import { Link, Outlet } from 'react-router';
+import { Link, Outlet, useMatch } from 'react-router';
 import { useFocusOnNavigate } from '../hooks/useFocusOnNavigate';
 import { DemoBar } from './DemoBar';
 
@@ -8,6 +8,8 @@ export const MAIN_CONTENT_ID = 'contenido';
 export function Layout() {
   const mainRef = useRef<HTMLElement>(null);
   useFocusOnNavigate(mainRef);
+  // The nurse table needs more width than the patient screens.
+  const isWide = useMatch('/enfermeria') !== null;
 
   return (
     <>
@@ -19,7 +21,7 @@ export function Layout() {
           Prepara tu procedimiento
         </Link>
       </header>
-      <main id={MAIN_CONTENT_ID} ref={mainRef} className="page" tabIndex={-1}>
+      <main id={MAIN_CONTENT_ID} ref={mainRef} className={isWide ? 'page page--wide' : 'page'} tabIndex={-1}>
         <Outlet />
       </main>
       <footer className="page text-secondary text-label">

@@ -20,17 +20,18 @@ export function Layout() {
       <a className="skip-link" href={`#${MAIN_CONTENT_ID}`}>
         Saltar al contenido
       </a>
-      <header className="app-bar">
-        <Link to="/" className="app-bar__title">
-          Prepara tu procedimiento
-        </Link>
-        {/* The code itself is already in the page header; here only the way back to enter another one. */}
-        {patient && (
+      {/*
+        Decision D17: the top bar only exists inside a surgery, with one link, «Cambiar código».
+        A title link to the code screen did the same thing, and on the code screen itself it
+        pointed to the page you are on. The code is already in the page header.
+      */}
+      {patient && (
+        <header className="app-bar">
           <Link to="/" className="app-bar__change">
             Cambiar código
           </Link>
-        )}
-      </header>
+        </header>
+      )}
       <OfflineNotice />
       <main id={MAIN_CONTENT_ID} ref={mainRef} className={isWide ? 'page page--wide' : 'page'} tabIndex={-1}>
         <Outlet />

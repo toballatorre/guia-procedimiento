@@ -106,6 +106,14 @@
   height: 1.25rem;
 }
 
+/* ---------- Step labels row: type + "Importante" ---------- */
+.step-labels {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1) var(--space-4);
+  margin: 0 0 var(--space-1);
+}
+
 /* ---------- Status (icon + word) ---------- */
 .status {
   display: inline-flex;
@@ -120,8 +128,18 @@
 }
 
 .status--late,
-.status--changed {
+.status--changed,
+.status--in-progress {
   color: var(--color-warning);
+}
+
+.next-step__when {
+  font-weight: var(--font-weight-bold);
+}
+
+.step-row__note {
+  margin: var(--space-2) 0 0;
+  font-weight: var(--font-weight-bold);
 }
 
 /* ---------- Step list (full plan) ---------- */
@@ -323,20 +341,73 @@
   font-weight: var(--font-weight-bold);
 }
 
-/* ---------- Demo bar: dotted, clearly not part of the product (decision 8, T12) ---------- */
+/* ---------- Demo bar: dashed, collapsed at the bottom, clearly not part of the product (T12) ---------- */
 .demo-bar {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--space-2) var(--space-4);
-  padding: var(--space-3) var(--space-4);
+  position: sticky;
+  bottom: 0;
+  z-index: 5;
+  max-height: 70vh;
+  overflow-y: auto;
   background: var(--color-surface-container);
-  border: 0.125rem dashed var(--color-outline);
+  border-block-start: 0.125rem dashed var(--color-outline);
   font-size: var(--font-size-label);
+}
+
+.demo-bar summary {
+  min-height: var(--touch-target);
+  padding: var(--space-3) var(--space-4);
+  cursor: pointer;
 }
 
 .demo-bar__time {
   font-weight: var(--font-weight-bold);
+}
+
+.demo-bar__body {
+  display: grid;
+  gap: var(--space-4);
+  padding: 0 var(--space-4) var(--space-4);
+}
+
+.demo-bar__group {
+  display: grid;
+  gap: var(--space-2);
+  margin: 0;
+  padding: var(--space-3);
+  border: 0.0625rem solid var(--color-outline);
+  border-radius: var(--radius-small);
+}
+
+.demo-bar__group legend {
+  font-weight: var(--font-weight-bold);
+}
+
+.demo-bar__input {
+  font-size: var(--font-size-body);
+  text-transform: none;
+  letter-spacing: normal;
+}
+
+/* ---------- Dialog (confirm "Ya lo hice") ---------- */
+.dialog {
+  width: min(100% - 2 * var(--space-4), 28rem);
+  padding: var(--space-5);
+  border: 0;
+  border-radius: var(--radius-large);
+  background: var(--color-surface);
+  color: var(--color-on-surface);
+  box-shadow: var(--elevation-1);
+}
+
+.dialog::backdrop {
+  background: rgb(0 0 0 / 0.5);
+}
+
+.dialog__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: var(--space-3);
 }
 
 /* ---------- Nurse panel: table on wide screens, cards on phones (wireframe decision 7) ---------- */

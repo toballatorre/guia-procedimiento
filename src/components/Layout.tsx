@@ -1,6 +1,7 @@
 import { useRef } from 'react';
 import { Link, Outlet } from 'react-router';
 import { useFocusOnNavigate } from '../hooks/useFocusOnNavigate';
+import { DemoBar } from './DemoBar';
 
 export const MAIN_CONTENT_ID = 'contenido';
 
@@ -24,6 +25,7 @@ export function Layout() {
       <footer className="page text-secondary text-label">
         <p>Datos e instrucciones de ejemplo. No son indicaciones médicas reales.</p>
       </footer>
+      <DemoBar />
     </>
   );
 }

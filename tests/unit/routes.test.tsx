@@ -7,6 +7,7 @@
 import { act, render, screen } from '@testing-library/react';
 import { MemoryRouter, useNavigate } from 'react-router';
 import { AppRoutes } from '../../src/routes';
+import { AppProviders } from '../../src/state/AppProviders';
 
 let navigate: ReturnType<typeof useNavigate>;
 function CaptureNavigate() {
@@ -16,10 +17,12 @@ function CaptureNavigate() {
 
 function renderAt(path: string) {
   return render(
-    <MemoryRouter initialEntries={[path]}>
-      <CaptureNavigate />
-      <AppRoutes />
-    </MemoryRouter>,
+    <AppProviders storage={null}>
+      <MemoryRouter initialEntries={[path]}>
+        <CaptureNavigate />
+        <AppRoutes />
+      </MemoryRouter>
+    </AppProviders>,
   );
 }
 

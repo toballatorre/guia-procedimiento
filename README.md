@@ -4,7 +4,7 @@ Challenge UC Christus, Problema 4 (front-end y UX/UI). Es una guía en el celula
 
 > **Datos 100 % ficticios.** Las instrucciones son ejemplos del desafío, no indicaciones médicas reales.
 
-**Demo publicada:** _pendiente de conectar Vercel_ · **Código:** este repositorio
+**Demo publicada:** https://guia-procedimiento.vercel.app · **Código:** este repositorio
 
 <p>
   <img src="docs/capturas/celular-2-inicio.png" alt="Inicio en el celular: el siguiente paso con su hora grande y el botón «Ya lo hice»" width="220">
@@ -30,7 +30,7 @@ La demo parte con una **hora simulada**: el lunes 11 de enero de 2027 a las 09:0
 | CA3: cambio de fecha con «Antes» y «Ahora» | «Demo» → «Aplicar cambio de fecha» → «Ver qué cambió» |
 | La vista del acompañante, la dirección N°231 y compartir | `/plan/CIR-4821/acompanante` |
 | CA7: lista «Necesita ayuda» | `/enfermeria` o `/enfermeria?ahora=2027-01-11T09:00` |
-| Sin internet | Abre la app publicada una vez, desconéctate y recarga. |
+| Sin internet | Abre [la app publicada](https://guia-procedimiento.vercel.app) una vez, espera el aviso «Puedes usar la guía sin internet», desconéctate y recarga. En el iPhone: Safari → Compartir → «Agregar a pantalla de inicio». |
 
 La hora elegida se mantiene al recargar o al escribir otra URL, mientras la pestaña siga abierta.
 

@@ -8,6 +8,7 @@ import {
   formatDayHeading,
   formatDuration,
   formatStepTime,
+  formatStepTimeShort,
   formatSurgeryWhen,
   formatTimeAndDate,
   parseLocalDateTime,
@@ -18,6 +19,14 @@ const at = parseLocalDateTime;
 describe('human-readable dates (Spanish UI copy)', () => {
   it('uses «la» for one o’clock', () => {
     expect(formatStepTime('no hacer', at('2027-01-12T01:00'))).toBe('Desde la 01:00 del martes 12 de enero');
+  });
+
+  it.each([
+    ['no hacer', '2027-01-12T00:30', 'Desde las 00:30'],
+    ['hacer', '2027-01-12T06:30', 'A las 06:30'],
+    ['llevar', '2027-01-12T01:00', 'A la 01:00'],
+  ] as const)('short time for %s at %s reads «%s»', (type, time, expected) => {
+    expect(formatStepTimeShort(type, at(time))).toBe(expected);
   });
 
   it('capitalizes day headings', () => {

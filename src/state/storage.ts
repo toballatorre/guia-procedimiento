@@ -16,6 +16,15 @@ export function getBrowserStorage(): KeyValueStorage | null {
   }
 }
 
+/** sessionStorage: lives while the tab is open, so a reload or a typed URL keeps the demo time. */
+export function getSessionStorage(): KeyValueStorage | null {
+  try {
+    return typeof window === 'undefined' ? null : window.sessionStorage;
+  } catch {
+    return null;
+  }
+}
+
 export function readJson<T>(storage: KeyValueStorage | null, key: string, isValid: (value: unknown) => value is T): T | null {
   if (!storage) return null;
   try {

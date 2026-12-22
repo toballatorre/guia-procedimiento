@@ -2,8 +2,8 @@
  * What: the injectable clock, done steps, the applied date change and the nurse list, through the
  *       same hooks the screens use.
  * Why: the domain tests prove the math; these prove the app wires it correctly: marks persist,
- *      storage failures do not crash, the demo clock starts where CA7 needs it, and changing the
- *      date keeps the marks (decision T15).
+ *      storage failures do not crash, the demo clock starts where CA7 needs it, the chosen time
+ *      survives a typed URL or a reload, and changing the date keeps the marks (decision T15).
  * Covers: R2, R3, R7 · HU3, HU5, HU6 · decisions T2, T12, T15
  */
 import { act, renderHook } from '@testing-library/react';
@@ -13,7 +13,7 @@ import { formatTimeAndDate, parseLocalDateTime, toLocalDateTimeString } from '..
 import { useNurseAlerts } from '../../src/hooks/useNurseAlerts';
 import { usePatientSchedule } from '../../src/hooks/usePatientSchedule';
 import { AppProviders } from '../../src/state/AppProviders';
-import { DEFAULT_DEMO_NOW, readNowFromSearch, useClock } from '../../src/state/ClockContext';
+import { CLOCK_STORAGE_KEY, DEFAULT_DEMO_NOW, readNowFromSearch, useClock } from '../../src/state/ClockContext';
 import { doneStepsKey } from '../../src/state/DoneStepsContext';
 import { scheduleChangeKey } from '../../src/state/ScheduleChangeContext';
 import type { KeyValueStorage } from '../../src/state/storage';
@@ -74,6 +74,32 @@ describe('clock', () => {
     act(() => result.current.switchToRealTime());
     expect(result.current.isSimulated).toBe(false);
     expect(Math.abs(result.current.now.getTime() - Date.now())).toBeLessThan(5_000);
+  });
+});
+
+describe('clock kept across URL changes', () => {
+  it('saves the chosen time and restores it when the app is reopened', () => {
+    const storage = new MemoryStorage();
+    const first = renderHook(() => useClock(), { wrapper: wrapper(storage) });
+    act(() => first.result.current.setSimulatedNow(parseLocalDateTime('2027-01-12T05:00')));
+    expect(storage.data.get(CLOCK_STORAGE_KEY)).toBe('"2027-01-12T05:00"');
+    first.unmount();
+    const second = renderHook(() => useClock(), { wrapper: wrapper(storage) });
+    expect(toLocalDateTimeString(second.result.current.now)).toBe('2027-01-12T05:00');
+  });
+
+  it('remembers real time too', () => {
+    const storage = new MemoryStorage();
+    storage.setItem(CLOCK_STORAGE_KEY, '"real"');
+    const { result } = renderHook(() => useClock(), { wrapper: wrapper(storage) });
+    expect(result.current.isSimulated).toBe(false);
+  });
+
+  it('ignores a corrupt saved time and starts at the demo time', () => {
+    const storage = new MemoryStorage();
+    storage.setItem(CLOCK_STORAGE_KEY, '"ayer"');
+    const { result } = renderHook(() => useClock(), { wrapper: wrapper(storage) });
+    expect(toLocalDateTimeString(result.current.now)).toBe(DEFAULT_DEMO_NOW);
   });
 });
 

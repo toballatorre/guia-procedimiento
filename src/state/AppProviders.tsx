@@ -14,7 +14,7 @@ interface AppProvidersProps {
 export function AppProviders({ children, initialNow, storage }: AppProvidersProps) {
   const storageProps = storage === undefined ? {} : { storage };
   return (
-    <ClockProvider initialNow={initialNow}>
+    <ClockProvider initialNow={initialNow} {...storageProps}>
       <ScheduleChangeProvider {...storageProps}>
         <DoneStepsProvider {...storageProps}>{children}</DoneStepsProvider>
       </ScheduleChangeProvider>

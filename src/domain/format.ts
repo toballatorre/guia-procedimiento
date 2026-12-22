@@ -42,6 +42,11 @@ export function formatTimeAndDate(date: Date): string {
   return `${withArticle(date)} del ${formatLongDate(date)}`;
 }
 
+/** "el miércoles 13 de enero a las 10:00" */
+export function formatDateAtTime(date: Date): string {
+  return `el ${formatLongDate(date)} a ${withArticle(date)}`;
+}
+
 /**
  * Sentence for a step's time.
  * "No hacer" starts at that time and continues: "Desde las 00:30 del martes 12 de enero" (CA1).
@@ -70,10 +75,10 @@ export function capitalize(text: string): string {
 export function formatSurgeryWhen(start: Date, now: Date): string {
   const days = differenceInCalendarDays(start, now, inSantiago);
   const time = withArticle(start);
-  if (start.getTime() <= now.getTime()) return `Tu cirugía fue el ${formatLongDate(start)} a ${time}`;
+  if (start.getTime() <= now.getTime()) return `Tu cirugía fue ${formatDateAtTime(start)}`;
   if (days === 0) return `Tu cirugía es hoy a ${time}`;
   if (days === 1) return `Tu cirugía es mañana a ${time}`;
-  return `Tu cirugía es el ${formatLongDate(start)} a ${time}`;
+  return `Tu cirugía es ${formatDateAtTime(start)}`;
 }
 
 /** "23 horas y 30 minutos", "5 horas", "45 minutos". */

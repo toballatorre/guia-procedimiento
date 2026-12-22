@@ -9,6 +9,7 @@ import {
   formatDuration,
   formatStepTime,
   formatStepTimeShort,
+  formatDateAtTime,
   formatSurgeryWhen,
   formatTimeAndDate,
   parseLocalDateTime,
@@ -27,6 +28,10 @@ describe('human-readable dates (Spanish UI copy)', () => {
     ['llevar', '2027-01-12T01:00', 'A la 01:00'],
   ] as const)('short time for %s at %s reads «%s»', (type, time, expected) => {
     expect(formatStepTimeShort(type, at(time))).toBe(expected);
+  });
+
+  it('date then time, for the change notice', () => {
+    expect(formatDateAtTime(at('2027-01-13T10:00'))).toBe('el miércoles 13 de enero a las 10:00');
   });
 
   it('capitalizes day headings', () => {

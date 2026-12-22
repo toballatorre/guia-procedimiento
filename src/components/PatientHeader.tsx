@@ -34,6 +34,7 @@ export function DateChangeBanner({ code, schedule, linkToPlan = false }: DateCha
   const applied = schedule.appliedChange;
   if (!applied) return null;
   const count = applied.stepChanges.length;
+  const redoCount = applied.redoStepIds.length;
   return (
     <Banner tone="warning" icon="cambio" title="Tu cirugía cambió de fecha">
       <p>
@@ -43,6 +44,13 @@ export function DateChangeBanner({ code, schedule, linkToPlan = false }: DateCha
         {count === 1 ? 'Cambió la hora de 1 paso.' : `Cambió la hora de ${count} pasos.`}{' '}
         {linkToPlan && <Link to={paths.plan(code)}>Ver qué cambió</Link>}
       </p>
+      {redoCount > 0 && (
+        <p>
+          {redoCount === 1
+            ? 'Desmarcamos 1 paso que habías hecho, porque con la nueva fecha todavía no te toca.'
+            : `Desmarcamos ${redoCount} pasos que habías hecho, porque con la nueva fecha todavía no te tocan.`}
+        </p>
+      )}
     </Banner>
   );
 }

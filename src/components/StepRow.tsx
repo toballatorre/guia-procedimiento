@@ -8,11 +8,13 @@ import { StepTypeLabel } from './StepTypeLabel';
 interface StepRowProps {
   step: ScheduledStep;
   change?: StepChange;
+  /** D12: it was marked, and the new date moved it to a time that has not arrived yet. */
+  wasUnmarkedByChange?: boolean;
   onToggle: (done: boolean) => void;
 }
 
 /** One step in the full plan (HU3). A native checkbox, labelled by the step title. */
-export function StepRow({ step, change, onToggle }: StepRowProps) {
+export function StepRow({ step, change, wasUnmarkedByChange = false, onToggle }: StepRowProps) {
   const titleId = useId();
   const status = getStepStatus(step);
   return (
@@ -41,6 +43,9 @@ export function StepRow({ step, change, onToggle }: StepRowProps) {
             </p>
             <BeforeAfter type={step.tipo} before={change.before} after={change.after} />
             {step.isDone && <p className="step-row__note">Ya lo marcaste. Revisa la nueva hora.</p>}
+            {!step.isDone && wasUnmarkedByChange && (
+              <p className="step-row__note">Lo habías marcado. Con la nueva fecha todavía no te toca: hazlo a la hora de «Ahora».</p>
+            )}
           </>
         )}
       </div>

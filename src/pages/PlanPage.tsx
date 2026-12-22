@@ -39,6 +39,7 @@ export function PlanPage() {
   const [message, setMessage] = useState('');
   const code = patient.codigo_cirugia;
   const changes = schedule.appliedChange?.stepChanges ?? [];
+  const redoStepIds = schedule.appliedChange?.redoStepIds ?? [];
 
   function handleToggle(step: ScheduledStep, done: boolean) {
     if (done) {
@@ -68,6 +69,7 @@ export function PlanPage() {
               key={step.paso_id}
               step={step}
               change={changes.find((change) => change.paso_id === step.paso_id)}
+              wasUnmarkedByChange={redoStepIds.includes(step.paso_id)}
               onToggle={(done) => handleToggle(step, done)}
             />
           ))}

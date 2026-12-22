@@ -22,10 +22,13 @@ import type { TZDate } from '@date-fns/tz';
 import { useClock } from '../state/ClockContext';
 import { useDoneSteps } from '../state/DoneStepsContext';
 import { useScheduleChange } from '../state/ScheduleChangeContext';
+import { useScheduleChangeActions } from './useScheduleChangeActions';
 
 export interface AppliedChange {
   change: ScheduleChange;
   stepChanges: StepChange[];
+  /** Steps the change unmarked because their new time has not arrived (D12). */
+  redoStepIds: readonly string[];
 }
 
 export interface PatientSchedule {
@@ -48,12 +51,14 @@ export function usePatientSchedule(patient: DemoPatient): PatientSchedule {
   const { now } = useClock();
   const doneSteps = useDoneSteps();
   const scheduleChange = useScheduleChange();
+  const actions = useScheduleChangeActions();
 
   const procedure = getProcedure(patient.procedimiento_id);
   const availableChange = getScheduleChange(patient.paciente_id);
   const isApplied = availableChange !== null && scheduleChange.isChangeApplied(patient);
   const startText = isApplied ? availableChange.nuevo_inicio : patient.inicio;
   const doneStepIds = doneSteps.getDoneStepIds(patient);
+  const redoStepIds = scheduleChange.getRedoStepIds(patient);
 
   return useMemo(() => {
     const schedule = buildSchedule(procedure, startText, doneStepIds, now);
@@ -65,12 +70,16 @@ export function usePatientSchedule(patient: DemoPatient): PatientSchedule {
       progress: getProgress(schedule),
       availableChange,
       appliedChange: isApplied
-        ? { change: availableChange, stepChanges: compareSchedules(procedure, patient.inicio, availableChange.nuevo_inicio) }
+        ? {
+            change: availableChange,
+            stepChanges: compareSchedules(procedure, patient.inicio, availableChange.nuevo_inicio),
+            redoStepIds,
+          }
         : null,
       markDone: (stepId: string) => doneSteps.markDone(patient, stepId),
       unmarkDone: (stepId: string) => doneSteps.unmarkDone(patient, stepId),
-      applyChange: () => scheduleChange.applyChange(patient),
-      revertChange: () => scheduleChange.revertChange(patient),
+      applyChange: () => actions.applyChange(patient),
+      revertChange: () => actions.revertChange(patient),
     };
-  }, [procedure, startText, doneStepIds, now, availableChange, isApplied, patient, doneSteps, scheduleChange]);
+  }, [procedure, startText, doneStepIds, redoStepIds, now, availableChange, isApplied, patient, doneSteps, actions]);
 }

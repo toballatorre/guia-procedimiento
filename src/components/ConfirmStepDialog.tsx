@@ -60,13 +60,14 @@ export function ConfirmStepDialog({ stepTitle, seconds = CONFIRM_SECONDS, onConf
     >
       <h2 id={titleId}>¿Ya hiciste «{stepTitle}»?</h2>
       <p id={descriptionId}>Se confirmará en {seconds} segundos.</p>
-      {/* Full-width buttons, the main action first: same order on screen and for Tab. */}
+      {/* Full-width buttons. «Confirmar» goes last, closest to the thumb, so the filled button
+          closes the dialog visually; focus still starts on it. Same order on screen and for Tab. */}
       <div className="dialog__actions">
-        <button ref={confirmRef} type="button" className="button button--filled" onClick={onConfirm}>
-          Confirmar<span aria-hidden="true"> ({Math.max(remaining, 0)})</span>
-        </button>
         <button type="button" className="button button--outlined" onClick={onUndo}>
           Deshacer
+        </button>
+        <button ref={confirmRef} type="button" className="button button--filled" onClick={onConfirm}>
+          Confirmar<span aria-hidden="true"> ({Math.max(remaining, 0)})</span>
         </button>
       </div>
     </dialog>

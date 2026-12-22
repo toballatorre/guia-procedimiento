@@ -2,6 +2,7 @@ import { useRef } from 'react';
 import { Link, Outlet, useMatch } from 'react-router';
 import { useFocusOnNavigate } from '../hooks/useFocusOnNavigate';
 import { DemoBar } from './DemoBar';
+import { OfflineNotice } from './OfflineNotice';
 
 export const MAIN_CONTENT_ID = 'contenido';
 
@@ -21,6 +22,7 @@ export function Layout() {
           Prepara tu procedimiento
         </Link>
       </header>
+      <OfflineNotice />
       <main id={MAIN_CONTENT_ID} ref={mainRef} className={isWide ? 'page page--wide' : 'page'} tabIndex={-1}>
         <Outlet />
       </main>

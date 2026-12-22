@@ -8,6 +8,7 @@ export default defineConfig({
     globals: true,
     environment: 'jsdom',
     include: ['tests/unit/**/*.test.{ts,tsx}'],
+    setupFiles: ['tests/setup.ts'],
     // Tests must not depend on the host time zone: the domain pins America/Santiago.
     env: { TZ: 'UTC' },
   },

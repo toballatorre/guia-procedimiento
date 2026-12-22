@@ -30,3 +30,14 @@ export function compareSchedules(procedure: Procedure, previousStart: string, ne
     .filter((change) => change.before.getTime() !== change.after.getTime())
     .sort((a, b) => a.after.getTime() - b.after.getTime());
 }
+
+/**
+ * Decision D12: marked steps that the new date moves to a time that has not arrived yet.
+ * The person has to do them again at the new time (for example, the fast now starts later),
+ * so they are unmarked. Marked steps whose new time already passed stay marked.
+ */
+export function getStepsToRedo(changes: readonly StepChange[], doneStepIds: readonly string[], now: Date): string[] {
+  return changes
+    .filter((change) => doneStepIds.includes(change.paso_id) && change.after.getTime() > now.getTime())
+    .map((change) => change.paso_id);
+}

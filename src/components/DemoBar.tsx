@@ -13,6 +13,7 @@ import { formatLongDate, formatTime, parseLocalDateTime, toLocalDateTimeString }
 import { useClock } from '../state/ClockContext';
 import { Icon } from './Icon';
 import { useScheduleChange } from '../state/ScheduleChangeContext';
+import { useScheduleChangeActions } from '../hooks/useScheduleChangeActions';
 
 export const DEMO_PRESETS = [
   { label: 'Lunes 11 de enero, 09:00 (lista de enfermería)', value: '2027-01-11T09:00' },
@@ -23,6 +24,7 @@ export const DEMO_PRESETS = [
 export function DemoBar() {
   const { now, isSimulated, setSimulatedNow, switchToRealTime } = useClock();
   const scheduleChange = useScheduleChange();
+  const changeActions = useScheduleChangeActions();
   const match = useMatch('/plan/:code/*');
   const patient = match?.params.code ? getPatientByCode(match.params.code) : null;
   const change = patient ? getScheduleChange(patient.paciente_id) : null;
@@ -113,11 +115,11 @@ export function DemoBar() {
               {formatTime(parseLocalDateTime(change.nuevo_inicio))}.
             </p>
             {isApplied ? (
-              <button type="button" className="button button--outlined" onClick={() => scheduleChange.revertChange(patient)}>
+              <button type="button" className="button button--outlined" onClick={() => changeActions.revertChange(patient)}>
                 Volver a la fecha original
               </button>
             ) : (
-              <button type="button" className="button button--outlined" onClick={() => scheduleChange.applyChange(patient)}>
+              <button type="button" className="button button--outlined" onClick={() => changeActions.applyChange(patient)}>
                 Aplicar cambio de fecha
               </button>
             )}

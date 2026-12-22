@@ -1,0 +1,39 @@
+# Prepara tu procedimiento: la guía del paciente y su familia
+
+Challenge UC Christus, Problema 4. Guía en el celular para preparar una cirugía ambulatoria: qué hacer, cuándo y dónde, en lenguaje claro.
+
+> Datos 100 % ficticios. Las instrucciones son ejemplos del desafío, no indicaciones médicas reales.
+
+## Estado
+
+| Parte | Estado |
+| --- | --- |
+| Lógica de fechas (R1, R2, R3, R7) | Lista, con pruebas |
+| Estilos (tokens, base, componentes) | Listos, con prueba de contraste AA |
+| Pantallas en React | Pendiente |
+| Pruebas de interfaz (Playwright + axe) | Pendiente |
+| Modo sin conexión (PWA) | Pendiente |
+
+## Cómo correrlo
+
+Requiere Node 22.22 o superior.
+
+```bash
+npm install
+npm test            # pruebas de lógica y contraste (Vitest)
+npm run typecheck   # chequeo de tipos
+```
+
+## Estructura
+
+```
+src/data/      JSON y CSV del desafío, sin cambios
+src/domain/    lógica pura: fechas, plan, cambios, lista de enfermería, N°231, textos
+src/styles/    tokens.css, base.css, components.css
+tests/unit/    Vitest: CA1, CA2, CA3, CA7, casos de borde y contraste
+preview/       vista previa estática de los estilos
+```
+
+## Decisiones
+
+Las decisiones técnicas y de diseño (decisión, alternativa descartada, razón) están en el documento de arquitectura del proyecto. Se copiarán aquí al cerrar la entrega.

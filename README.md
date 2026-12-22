@@ -14,7 +14,7 @@ Challenge UC Christus, Problema 4. Guía en el celular para preparar una cirugí
 | Estado, API simulada y componentes | Listos, con pruebas |
 | Pantallas en React | Listas, con pruebas |
 | Pruebas de interfaz (Playwright + axe) | Listas: CA3 a CA7 en escritorio y celular de 360 px |
-| Modo sin conexión (PWA) | Pendiente |
+| Modo sin conexión (PWA) | Listo: se instala y abre sin internet después de la primera visita |
 
 ## Cómo correrlo
 
